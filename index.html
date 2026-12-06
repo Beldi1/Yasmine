@@ -1,0 +1,4207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Liquid Glass Keepsake</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    :root {
+      /* Cool Glacial Blue-Tinted Liquid Glass Design Tokens */
+      --glass-bg: linear-gradient(
+        138deg,
+        rgba(232, 246, 255, 0.62) 0%,
+        rgba(194, 232, 255, 0.48) 48%,
+        rgba(165, 208, 255, 0.46) 100%
+      );
+      --glass-bg-strong: linear-gradient(
+        142deg,
+        rgba(240, 249, 255, 0.88) 0%,
+        rgba(212, 240, 255, 0.80) 55%,
+        rgba(192, 226, 255, 0.78) 100%
+      );
+      --glass-border: rgba(226, 245, 255, 0.94);
+      --glass-shadow:
+        0 28px 68px rgba(12, 74, 130, 0.18),
+        0 8px 24px rgba(2, 132, 199, 0.14),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.96),
+        inset 0 -1.5px 3px rgba(56, 189, 248, 0.30);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      overflow-x: hidden;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: #0b192c;
+      background:
+        radial-gradient(circle at 14% 12%, rgba(125, 211, 252, 0.92) 0%, transparent 46%),
+        radial-gradient(circle at 86% 16%, rgba(129, 140, 248, 0.52) 0%, transparent 50%),
+        radial-gradient(circle at 50% 90%, rgba(147, 197, 253, 0.95) 0%, transparent 58%),
+        linear-gradient(155deg, #d4eeff 0%, #a5d8ff 44%, #b8d4fe 100%);
+      background-attachment: fixed;
+      transition: filter 0.7s ease, background 0.7s ease;
+    }
+
+    /* Sad Mood Atmospheric Shift (Quiet Twilight Blue) */
+    body.mood-sad {
+      background:
+        radial-gradient(circle at 18% 12%, rgba(99, 102, 241, 0.52) 0%, transparent 48%),
+        radial-gradient(circle at 84% 18%, rgba(56, 189, 248, 0.42) 0%, transparent 52%),
+        radial-gradient(circle at 50% 92%, rgba(129, 140, 248, 0.62) 0%, transparent 60%),
+        linear-gradient(155deg, #bdd7f7 0%, #8eb8eb 46%, #9cb3ea 100%);
+      background-attachment: fixed;
+    }
+
+    /* Animated Ambient Caustic Orbs Behind the Glass */
+    .ambient-orb {
+      position: fixed;
+      border-radius: 9999px;
+      pointer-events: none;
+      filter: blur(55px);
+      z-index: 0;
+      will-change: transform;
+      transition: background 0.7s ease;
+    }
+
+    .ambient-orb-1 {
+      width: 360px;
+      height: 360px;
+      top: 5%;
+      left: -60px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.48), rgba(125, 211, 252, 0));
+      animation: driftOrb1 16s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-2 {
+      width: 420px;
+      height: 420px;
+      top: 24%;
+      right: -80px;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), rgba(147, 197, 253, 0));
+      animation: driftOrb2 20s ease-in-out infinite alternate;
+    }
+
+    .ambient-orb-3 {
+      width: 380px;
+      height: 380px;
+      bottom: 4%;
+      left: 28%;
+      background: radial-gradient(circle, rgba(14, 165, 233, 0.34), rgba(186, 230, 253, 0));
+      animation: driftOrb3 18s ease-in-out infinite alternate;
+    }
+
+    body.mood-sad .ambient-orb-1 {
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.48), rgba(129, 140, 248, 0));
+    }
+
+    body.mood-sad .ambient-orb-2 {
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.44), rgba(99, 102, 241, 0));
+    }
+
+    @keyframes driftOrb1 {
+      0% { transform: translate3d(0, 0, 0) scale(1); }
+      100% { transform: translate3d(75px, 55px, 0) scale(1.15); }
+    }
+
+    @keyframes driftOrb2 {
+      0% { transform: translate3d(0, 0, 0) scale(1.05); }
+      100% { transform: translate3d(-85px, 70px, 0) scale(0.92); }
+    }
+
+    @keyframes driftOrb3 {
+      0% { transform: translate3d(0, 0, 0) scale(0.95); }
+      100% { transform: translate3d(60px, -65px, 0) scale(1.14); }
+    }
+
+    /* Cool Sky Light Beams */
+    .sky-light-beams {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        linear-gradient(122deg, rgba(255, 255, 255, 0.62) 0%, rgba(255, 255, 255, 0) 42%),
+        linear-gradient(242deg, rgba(14, 165, 233, 0.28) 0%, rgba(255, 255, 255, 0) 56%);
+    }
+
+    /* Glacial Blue-Tinted Liquid Glass Surfaces with Interactive Cursor Glare */
+    .liquid-glass {
+      position: relative;
+      background: var(--glass-bg);
+      backdrop-filter: blur(28px) saturate(190%);
+      -webkit-backdrop-filter: blur(28px) saturate(190%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .liquid-glass::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: var(--glare-opacity, 0);
+      background: radial-gradient(
+        420px circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.56),
+        rgba(186, 230, 253, 0.16) 45%,
+        transparent 75%
+      );
+      transition: opacity 0.35s ease;
+    }
+
+    .liquid-glass::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.54) 0%,
+        rgba(186, 230, 253, 0.14) 38%,
+        rgba(255, 255, 255, 0) 70%
+      );
+    }
+
+    .liquid-glass-strong {
+      position: relative;
+      background: var(--glass-bg-strong);
+      backdrop-filter: blur(32px) saturate(200%);
+      -webkit-backdrop-filter: blur(32px) saturate(200%);
+      border: 1px solid rgba(224, 244, 255, 0.95);
+      box-shadow:
+        0 28px 68px rgba(12, 74, 130, 0.2),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.98),
+        inset 0 -1px 2px rgba(56, 189, 248, 0.24);
+    }
+
+    .liquid-pill {
+      position: relative;
+      overflow: hidden;
+      background: linear-gradient(
+        135deg,
+        rgba(232, 247, 255, 0.76) 0%,
+        rgba(196, 233, 255, 0.62) 100%
+      );
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 1px solid rgba(235, 248, 255, 0.94);
+      box-shadow:
+        0 8px 24px rgba(14, 116, 164, 0.14),
+        inset 0 1px 1.5px rgba(255, 255, 255, 0.96);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, background 0.28s ease;
+    }
+
+    .liquid-pill:hover {
+      background: linear-gradient(
+        135deg,
+        rgba(244, 251, 255, 0.94) 0%,
+        rgba(214, 240, 255, 0.88) 100%
+      );
+      transform: translateY(-2.5px) scale(1.015);
+      box-shadow:
+        0 16px 32px rgba(2, 132, 199, 0.24),
+        inset 0 1px 1.5px rgba(255, 255, 255, 1);
+    }
+
+    .liquid-pill:active {
+      transform: translateY(0) scale(0.96);
+    }
+
+    /* -------------------------------------------------------------------
+     * SAD (LEFT) <-> HAPPY (RIGHT) LIQUID GLASS MOOD TOGGLE ANIMATIONS
+     * ------------------------------------------------------------------- */
+    .mood-toggle-shell {
+      background: linear-gradient(
+        135deg,
+        rgba(238, 249, 255, 0.82) 0%,
+        rgba(202, 234, 255, 0.68) 100%
+      );
+      backdrop-filter: blur(22px) saturate(190%);
+      -webkit-backdrop-filter: blur(22px) saturate(190%);
+      border: 1.5px solid rgba(255, 255, 255, 0.95);
+      box-shadow:
+        0 14px 34px rgba(14, 116, 164, 0.18),
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.98);
+      transition: box-shadow 0.4s ease, border-color 0.4s ease, transform 0.3s ease;
+    }
+
+    .mood-toggle-shell:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 20px 42px rgba(2, 132, 199, 0.24),
+        inset 0 1.5px 2px rgba(255, 255, 255, 1);
+    }
+
+    .mood-track {
+      position: relative;
+      width: 96px;
+      height: 46px;
+      border-radius: 9999px;
+      padding: 4px;
+      cursor: pointer;
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      background: linear-gradient(135deg, #38bdf8 0%, #60a5fa 50%, #fbbf24 100%);
+      box-shadow:
+        inset 0 3px 8px rgba(15, 23, 42, 0.18),
+        0 6px 18px rgba(56, 189, 248, 0.32);
+      transition: background 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease;
+    }
+
+    .mood-track[aria-checked="false"] {
+      background: linear-gradient(135deg, #1e293b 0%, #3730a3 55%, #0284c7 100%);
+      box-shadow:
+        inset 0 3px 10px rgba(9, 13, 22, 0.45),
+        0 6px 18px rgba(67, 56, 202, 0.34);
+    }
+
+    .mood-knob {
+      position: absolute;
+      top: 3px;
+      left: 3px;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at 30% 28%, #ffffff 0%, #fef08a 58%, #f59e0b 100%);
+      box-shadow:
+        0 6px 16px rgba(245, 158, 11, 0.48),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+      transform: translateX(48px) rotate(12deg);
+      transition:
+        transform 0.62s cubic-bezier(0.34, 1.56, 0.64, 1),
+        background 0.5s ease,
+        box-shadow 0.5s ease;
+    }
+
+    .mood-track[aria-checked="false"] .mood-knob {
+      transform: translateX(0px) rotate(-12deg);
+      background: radial-gradient(circle at 30% 28%, #f8fafc 0%, #bae6fd 55%, #6366f1 100%);
+      box-shadow:
+        0 6px 16px rgba(79, 70, 229, 0.52),
+        inset 0 2px 3px rgba(255, 255, 255, 0.95);
+    }
+
+    @keyframes knobSquash {
+      0% { scale: 1 1; }
+      35% { scale: 1.28 0.82; }
+      70% { scale: 0.9 1.12; }
+      100% { scale: 1 1; }
+    }
+
+    .mood-knob.is-bouncing {
+      animation: knobSquash 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Animated Falling Teardrop on Sad Face */
+    @keyframes tearDropFall {
+      0% {
+        opacity: 0;
+        transform: translateY(-2px) scale(0.5);
+      }
+      25% {
+        opacity: 1;
+        transform: translateY(1px) scale(1);
+      }
+      85% {
+        opacity: 0.9;
+        transform: translateY(11px) scale(0.95);
+      }
+      100% {
+        opacity: 0;
+        transform: translateY(15px) scale(0.6);
+      }
+    }
+
+    .sad-teardrop {
+      opacity: 0;
+      transform-origin: center;
+    }
+
+    .mood-track[aria-checked="false"] .sad-teardrop {
+      animation: tearDropFall 1.75s ease-in infinite;
+    }
+
+    /* Subtle Pulse on Happy Cheeks & Sparkle */
+    @keyframes happySunPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(6deg); }
+    }
+
+    .mood-track[aria-checked="true"] .happy-face-group {
+      animation: happySunPulse 2.6s ease-in-out infinite;
+      transform-origin: 18px 18px;
+    }
+
+    /* Mood Burst Particle */
+    @keyframes moodParticlePop {
+      0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.4) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate(var(--tx, 0px), var(--ty, -40px)) scale(1.15) rotate(220deg);
+      }
+    }
+
+    .mood-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 95;
+      font-size: 16px;
+      animation: moodParticlePop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Animated Shimmer Sweep for Primary CTA Buttons */
+    .shimmer-btn {
+      position: relative;
+      overflow: hidden;
+    }
+
+    .shimmer-btn::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: -120%;
+      width: 75%;
+      height: 100%;
+      background: linear-gradient(
+        110deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.48) 50%,
+        transparent 100%
+      );
+      transform: skewX(-20deg);
+      animation: buttonShimmer 4.5s ease-in-out infinite;
+    }
+
+    @keyframes buttonShimmer {
+      0%, 55% { left: -120%; }
+      100% { left: 160%; }
+    }
+
+    /* Ocean-Aurora Menu Buttons (.btn-49) with Glowing Halos */
+    .btn-49 {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 92px;
+      height: 38px;
+      padding: 0 16px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: 'Inter', system-ui, sans-serif;
+      letter-spacing: 0.01em;
+      color: #0b192c;
+      background: rgba(224, 244, 255, 0.62);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 9999px;
+      z-index: 1;
+      user-select: none;
+      cursor: pointer;
+      transition: color 0.3s ease, transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+
+    @media (min-width: 640px) {
+      .btn-49 {
+        min-width: 122px;
+        height: 42px;
+        padding: 0 22px;
+        font-size: 14px;
+      }
+    }
+
+    .btn-49-colors {
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #6366f1, #2dd4bf, #0284c7);
+      background-size: 350%;
+    }
+
+    .btn-49:before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      z-index: -1;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #6366f1, #2dd4bf, #0284c7);
+      background-size: 350%;
+      border-radius: 9999px;
+      opacity: 0;
+      transition: opacity 0.4s ease, filter 0.4s ease;
+    }
+
+    .btn-49:hover,
+    .btn-49.active-menu {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.82);
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #6366f1, #2dd4bf, #0284c7);
+      background-size: 350%;
+      animation: animate-49 6.5s linear infinite;
+      box-shadow: 0 10px 26px rgba(2, 132, 199, 0.38);
+      transform: translateY(-1px);
+    }
+
+    .btn-49:hover:before,
+    .btn-49.active-menu:before {
+      filter: blur(14px);
+      opacity: 0.86;
+      animation: animate-49 6.5s linear infinite;
+    }
+
+    .btn-49:active {
+      transform: scale(0.95);
+    }
+
+    @keyframes animate-49 {
+      0% { background-position: 0%; }
+      100% { background-position: 350%; }
+    }
+
+    /* Kinetic Gradient Text for Hero Accent */
+    .kinetic-gradient-text {
+      background: linear-gradient(95deg, #0369a1, #2563eb, #4f46e5, #0284c7);
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: kineticTextShift 7s ease-in-out infinite alternate;
+    }
+
+    @keyframes kineticTextShift {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+
+    /* Page Switching Visibility & Smooth Entrance */
+    .page-section {
+      display: none;
+    }
+
+    .page-section.active-page {
+      display: block;
+      animation: pageFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes pageFadeIn {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Strict Invite-Only Lock: Invited guests only see the guest canvas/note view */
+    html.invite-locked header,
+    html.invite-locked #firstEntryModal,
+    html.invite-locked #page-home,
+    html.invite-locked #page-gift,
+    html.invite-locked #page-note,
+    html.invite-locked #wallOwnerView,
+    html.invite-locked #exitGuestPreviewBtn {
+      display: none !important;
+    }
+
+    html.invite-locked #page-wall,
+    html.invite-locked #wallGuestView {
+      display: block !important;
+    }
+
+    /* Scroll-Reveal Stagger Animation with Blur-to-Sharp & Spring Depth */
+    [data-reveal] {
+      opacity: 0;
+      filter: blur(8px);
+      transform: translateY(30px) scale(0.965);
+      transition:
+        opacity 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        filter 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.78s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-reveal].is-revealed {
+      opacity: 1;
+      filter: blur(0px);
+      transform: translateY(0) scale(1);
+    }
+
+    /* Interactive 3D Hover Tilt & Border Refraction on Glass Cards */
+    .hover-tilt-card {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition:
+        transform 0.25s cubic-bezier(0.22, 1, 0.36, 1),
+        box-shadow 0.38s ease,
+        border-color 0.38s ease;
+    }
+
+    .hover-tilt-card:hover {
+      border-color: rgba(255, 255, 255, 1);
+      box-shadow:
+        0 34px 78px rgba(2, 132, 199, 0.24),
+        0 12px 30px rgba(56, 189, 248, 0.18),
+        inset 0 2px 3px rgba(255, 255, 255, 1),
+        inset 0 -2px 4px rgba(56, 189, 248, 0.34);
+    }
+
+    .group:hover .hover-icon-float {
+      transform: scale(1.1) rotate(-6deg) translateY(-4px);
+      box-shadow:
+        0 24px 48px rgba(2, 132, 199, 0.36),
+        inset 0 2px 6px rgba(255, 255, 255, 0.96);
+    }
+
+    /* Top Luminous Scroll Progress Thread */
+    #scrollProgressBar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 90;
+      pointer-events: none;
+      background: linear-gradient(90deg, #0284c7, #38bdf8, #818cf8, #2dd4bf);
+      box-shadow: 0 0 14px rgba(56, 189, 248, 0.85);
+      transition: width 0.08s linear;
+    }
+
+    /* 3D Hero Card & Floating Zero-Gravity Badges */
+    #heroTiltCard {
+      transform-style: preserve-3d;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-11px) rotate(1.5deg); }
+    }
+
+    @keyframes floatReverse {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(10px) rotate(-1.5deg); }
+    }
+
+    .float-badge-1 {
+      animation: floatSlow 5.2s ease-in-out infinite;
+    }
+
+    .float-badge-2 {
+      animation: floatReverse 6s ease-in-out 0.8s infinite;
+    }
+
+    /* Continuous Organic Liquid Morph Animation on Chapter Prism & Feature Squares */
+    @keyframes chapterLiquidMorph {
+      0% {
+        border-radius: 38% 62% 54% 46% / 44% 38% 62% 56%;
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+      25% {
+        border-radius: 56% 44% 38% 62% / 58% 48% 52% 42%;
+        transform: translateY(-4px) rotate(3deg) scale(1.03);
+      }
+      50% {
+        border-radius: 46% 54% 62% 38% / 38% 60% 40% 62%;
+        transform: translateY(-7px) rotate(-2deg) scale(1.05);
+      }
+      75% {
+        border-radius: 62% 38% 46% 54% / 52% 36% 64% 48%;
+        transform: translateY(-3px) rotate(2.5deg) scale(1.02);
+      }
+      100% {
+        border-radius: 38% 62% 54% 46% / 44% 38% 62% 56%;
+        transform: translateY(0px) rotate(0deg) scale(1);
+      }
+    }
+
+    .liquid-morph-square {
+      position: relative;
+      overflow: hidden;
+      animation: chapterLiquidMorph 8s ease-in-out infinite;
+      box-shadow:
+        0 20px 42px rgba(2, 132, 199, 0.28),
+        inset 0 2px 6px rgba(255, 255, 255, 0.88),
+        inset 0 -4px 10px rgba(14, 116, 164, 0.26);
+    }
+
+    .liquid-morph-square::after {
+      content: "";
+      position: absolute;
+      top: 10%;
+      left: 14%;
+      width: 34%;
+      height: 20%;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.52);
+      transform: rotate(-28deg);
+      pointer-events: none;
+    }
+
+    .liquid-morph-square-delay {
+      animation-delay: -3.2s;
+    }
+
+    /* Rotating Orbital Glass Rings Around Scrollytelling Prism */
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes orbitSpinReverse {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+
+    .prism-orbit-outer {
+      animation: orbitSpin 18s linear infinite;
+    }
+
+    .prism-orbit-inner {
+      animation: orbitSpinReverse 12s linear infinite;
+    }
+
+    /* Modal Pop-in Animation */
+    @keyframes modalPop {
+      0% { opacity: 0; transform: scale(0.88) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-card-animate {
+      animation: modalPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Chaos Spawn Animation */
+    @keyframes chaosPop {
+      0% { opacity: 0; transform: scale(0.25) rotate(-18deg); }
+      70% { opacity: 1; transform: scale(1.06) rotate(4deg); }
+      100% { opacity: 1; transform: scale(1) rotate(var(--rot, 0deg)); }
+    }
+
+    .chaos-photo {
+      position: fixed;
+      pointer-events: none;
+      border-radius: 1.15rem;
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.36);
+      object-fit: cover;
+      animation: chaosPop 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Confetti Piece */
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translate3d(0, -10px, 0) rotate(0deg); }
+      100% { opacity: 0; transform: translate3d(var(--dx, 0px), 100vh, 0) rotate(720deg); }
+    }
+
+    .confetti-piece {
+      position: fixed;
+      top: 0;
+      width: 10px;
+      height: 14px;
+      border-radius: 3px;
+      pointer-events: none;
+      z-index: 90;
+      animation: confettiFall 2.6s cubic-bezier(0.25, 0.8, 0.5, 1) forwards;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-sky-200 selection:text-sky-950">
+  <script>
+    // Detect invite links immediately before rendering so other pages never flash
+    window.isInviteGuestLink = function isInviteGuestLink() {
+      const params = new URLSearchParams(window.location.search);
+      return params.get('invite') === '1' || window.location.hash === '#invite';
+    };
+    if (window.isInviteGuestLink()) {
+      document.documentElement.classList.add('invite-locked');
+    }
+  </script>
+
+  <!-- Luminous Top Scroll Progress Indicator -->
+  <div id="scrollProgressBar" aria-hidden="true"></div>
+
+  <!-- Ambient Floating Caustic Light Orbs & Beams -->
+  <div class="ambient-orb ambient-orb-1" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-2" aria-hidden="true"></div>
+  <div class="ambient-orb ambient-orb-3" aria-hidden="true"></div>
+  <div class="sky-light-beams" aria-hidden="true"></div>
+
+  <!-- Full-Site 60fps Complex Harmonic Caustic Lattice & Silk Aurora Canvas -->
+  <canvas
+    id="welcomeLiveCanvas"
+    class="fixed inset-0 w-full h-full pointer-events-none z-0"
+  ></canvas>
+
+  <!-- FIRST-ENTRY-EVER MODAL -->
+  <div
+    id="firstEntryModal"
+    class="fixed inset-0 z-[100] hidden items-center justify-center p-4 bg-slate-950/45 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="firstEntryTitle"
+  >
+    <div class="liquid-glass-strong modal-card-animate max-w-md w-full rounded-[2.25rem] p-7 sm:p-9 text-center relative">
+      <div class="w-16 h-16 mx-auto mb-4 liquid-morph-square bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-500 text-white flex items-center justify-center text-3xl shadow-xl">
+        ✨
+      </div>
+      <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-100/90 border border-white text-[11px] font-bold uppercase tracking-wider text-sky-900 mb-3">
+        First Time Ever Here
+      </div>
+      <h2 id="firstEntryTitle" class="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mb-3">
+        Welcome to Your Little Website
+      </h2>
+      <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+       I made this website to remind you to smile more. Life is wonderful only you need to find your peace. Invite your friends to write on your own wall. I m sure people have to say a lot of nice things about you.
+
+Whether you came here to uncover today’s flowers, discover an unexpected song from somewhere far away, or see small sketch on the wall, remember that you have a lot of baeutiful things inn your life. I hope this website brings you joy.
+You can read this once, so keep in mind what I said.
+      </p>
+      <button
+        id="dismissFirstEntryBtn"
+        type="button"
+        class="shimmer-btn w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm sm:text-base shadow-lg transition-all active:scale-95"
+      >
+        Step Inside
+      </button>
+    </div>
+  </div>
+
+  <!-- FLOATING LIQUID GLASS NAVIGATION BAR -->
+  <header class="sticky top-3 sm:top-5 z-50 px-3 sm:px-6 flex justify-center">
+    <nav
+      aria-label="Primary Navigation"
+      class="liquid-glass rounded-full px-2.5 py-2 sm:px-3.5 sm:py-2.5 flex items-center gap-1.5 sm:gap-2.5 overflow-visible"
+    >
+      <button
+        type="button"
+        data-nav="home"
+        onclick="switchPage('home')"
+        class="btn-49 btn-49-colors active-menu"
+      >
+        Welcome
+      </button>
+      <button
+        type="button"
+        data-nav="gift"
+        onclick="switchPage('gift')"
+        class="btn-49 btn-49-colors"
+      >
+        Gift
+      </button>
+      <button
+        type="button"
+        data-nav="wall"
+        onclick="switchPage('wall')"
+        class="btn-49 btn-49-colors"
+      >
+        My Wall
+      </button>
+    </nav>
+  </header>
+
+  <script>
+    // Global page switcher registered immediately so all menu & page links work reliably
+    window.switchPage = function switchPage(pageName) {
+      const isInvited = typeof window.isInviteGuestLink === 'function' && window.isInviteGuestLink();
+      const target = isInvited
+        ? 'wall'
+        : ['home', 'gift', 'wall', 'note'].includes(pageName)
+        ? pageName
+        : 'home';
+
+      document.querySelectorAll('.page-section').forEach((sec) => {
+        sec.classList.remove('active-page');
+      });
+
+      const activeSection = document.getElementById(`page-${target}`);
+      if (activeSection) {
+        activeSection.classList.add('active-page');
+        activeSection.querySelectorAll('[data-reveal]').forEach((el, idx) => {
+          el.classList.remove('is-revealed');
+          setTimeout(() => el.classList.add('is-revealed'), 60 + idx * 70);
+        });
+      }
+
+      document.querySelectorAll('[data-nav]').forEach((btn) => {
+        if (btn.getAttribute('data-nav') === target) {
+          btn.classList.add('active-menu');
+        } else {
+          btn.classList.remove('active-menu');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      if (target === 'gift') {
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            if (typeof window.initGiftPage === 'function') window.initGiftPage(false);
+            if (typeof window.initSongGiftCard === 'function') window.initSongGiftCard(false);
+          });
+        });
+      } else if (target === 'wall') {
+        requestAnimationFrame(() => {
+          if (typeof window.initMyWallPage === 'function') window.initMyWallPage();
+        });
+      }
+    };
+  </script>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 1: WELCOME / HOME                                                -->
+  <!-- ===================================================================== -->
+  <main id="page-home" class="page-section active-page relative z-10 px-4 sm:px-6 pt-7 sm:pt-12 pb-24 max-w-5xl mx-auto">
+    <!-- Hero 3D Tilting Liquid Glass Card -->
+    <section data-reveal class="relative mb-14 sm:mb-20">
+      <!-- Floating Zero-Gravity Glass Badges -->
+      <div
+        aria-hidden="true"
+        class="float-badge-1 hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl liquid-glass-strong text-xs font-semibold text-sky-950 absolute -top-5 -left-3 z-20"
+      >
+        <span class="text-base">🌸</span>
+        <span>Midnight Flower Refresh</span>
+      </div>
+      <div
+        aria-hidden="true"
+        class="float-badge-2 hidden sm:flex items-center gap-2.5 px-4 py-2.5 rounded-2xl liquid-glass-strong text-xs font-semibold text-indigo-950 absolute -bottom-5 -right-3 z-20"
+      >
+        <span class="text-base">🌍</span>
+        <span>Song Discovery</span>
+      </div>
+
+      <div
+        id="heroTiltCard"
+        class="liquid-glass rounded-[2.5rem] p-8 sm:p-14 md:p-16 text-center relative overflow-hidden"
+      >
+        <!-- Decorative Translucent Glass Spheres Inside Hero -->
+        <div
+          aria-hidden="true"
+          class="w-36 h-36 rounded-full bg-gradient-to-br from-white/75 to-sky-300/35 border border-white/85 blur-[1px] absolute -top-12 -right-10 pointer-events-none float-badge-1"
+        ></div>
+        <div
+          aria-hidden="true"
+          class="w-28 h-28 rounded-full bg-gradient-to-tr from-sky-300/35 to-white/75 border border-white/85 absolute -bottom-10 -left-8 pointer-events-none float-badge-2"
+        ></div>
+
+        <div class="relative z-10 inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-50/80 border border-white text-xs font-semibold text-sky-900 mb-6 shadow-sm">
+          <span class="w-2 h-2 rounded-full bg-sky-500 animate-ping"></span>
+          <span>A Living Digital Keepsake</span>
+        </div>
+
+        <h1 class="relative z-10 font-serif text-3xl sm:text-5xl md:text-6xl font-semibold text-slate-900 tracking-tight leading-tight mb-5">
+          Hello Yasmine.
+          <span class="italic kinetic-gradient-text block sm:inline">
+            This Website is made only for you
+          </span>
+        </h1>
+
+        <p class="relative z-10 max-w-2xl mx-auto text-sm sm:text-lg text-slate-700 leading-relaxed mb-8">
+          Unwrap a fresh bouquet of flowers every midnight, scratch a lucky ticket for a random song from somewhere in the world, or let your friends mark on the wall.
+        </p>
+
+        <!-- Welcome Action Buttons + Sad (Left) <-> Happy (Right) Mood Toggle -->
+        <div class="relative z-10 flex flex-col items-center gap-5">
+          <div class="flex flex-wrap items-center justify-center gap-3.5 sm:gap-4">
+            <button
+              type="button"
+              onclick="switchPage('gift')"
+              class="shimmer-btn magnetic-pill px-7 py-3.5 rounded-2xl bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm sm:text-base shadow-xl shadow-sky-500/25 transition-all hover:-translate-y-0.5 active:scale-95"
+            >
+              Open Today’s Gift
+            </button>
+            
+            <button
+              type="button"
+              onclick="switchPage('wall')"
+              class="liquid-pill magnetic-pill px-7 py-3.5 rounded-2xl text-slate-900 font-semibold text-sm sm:text-base"
+            >
+              Visit My Wall
+            </button>
+            
+          </div>
+
+        <p>Smile more, I hope you can change your mood like this switch.</p>
+          <!-- Interactive Liquid Glass Mood Toggle: Sad (Left) <-> Happy (Right) -->
+          <div
+            id="moodToggleWrapper"
+            class="mood-toggle-shell inline-flex items-center gap-3.5 px-5 py-2.5 rounded-full select-none"
+          >
+            <button
+              id="moodSadLabel"
+              type="button"
+              class="text-xs sm:text-sm font-bold tracking-wide text-slate-500 hover:text-indigo-950 transition-colors cursor-pointer bg-transparent border-0 p-0"
+            >
+              Sad
+            </button>
+
+            <button
+              id="moodToggleBtn"
+              type="button"
+              role="switch"
+              aria-checked="true"
+              aria-label="Mood toggle: Sad on left, Happy on right"
+              class="mood-track focus:outline-none focus-visible:ring-2 focus-visible:ring-sky-400"
+            >
+              <span id="moodKnob" class="mood-knob">
+                <!-- Morphing SVG Face (Happy on right, Sad with falling teardrop on left) -->
+                <svg class="w-7 h-7 overflow-visible" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                  <!-- HAPPY EXPRESSION -->
+                  <g id="happyFaceSvg" class="happy-face-group transition-opacity duration-300">
+                    <!-- Rosy Cheeks -->
+                    <circle cx="9.5" cy="21" r="2.6" fill="#fb7185" fill-opacity="0.55" />
+                    <circle cx="26.5" cy="21" r="2.6" fill="#fb7185" fill-opacity="0.55" />
+                    <!-- Cheerful Curved Eyes -->
+                    <path
+                      d="M10.5 16.2C11.3 14.3 13.7 14.3 14.5 16.2"
+                      stroke="#0f172a"
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M21.5 16.2C22.3 14.3 24.7 14.3 25.5 16.2"
+                      stroke="#0f172a"
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                    />
+                    <!-- Beaming Smile -->
+                    <path
+                      d="M12.2 21.5C14 25.2 22 25.2 23.8 21.5"
+                      stroke="#0f172a"
+                      stroke-width="2.4"
+                      stroke-linecap="round"
+                    />
+                    <!-- Tiny Sparkle Star -->
+                    <path
+                      d="M29 7L29.7 9L31.7 9.7L29.7 10.4L29 12.4L28.3 10.4L26.3 9.7L28.3 9L29 7Z"
+                      fill="#f59e0b"
+                    />
+                  </g>
+
+                  <!-- SAD EXPRESSION -->
+                  <g id="sadFaceSvg" class="opacity-0 transition-opacity duration-300">
+                    <!-- Worried Tilted Eyebrows -->
+                    <path
+                      d="M9.8 13.2L14.2 11.8"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <path
+                      d="M26.2 13.2L21.8 11.8"
+                      stroke="#1e293b"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                    />
+                    <!-- Puppy Sad Eyes -->
+                    <circle cx="12.5" cy="16.5" r="2" fill="#0f172a" />
+                    <circle cx="23.5" cy="16.5" r="2" fill="#0f172a" />
+                    <circle cx="13.1" cy="15.9" r="0.65" fill="#ffffff" />
+                    <circle cx="24.1" cy="15.9" r="0.65" fill="#ffffff" />
+                    <!-- Sad Frown -->
+                    <path
+                      d="M13 24.8C15 21.6 21 21.6 23 24.8"
+                      stroke="#0f172a"
+                      stroke-width="2.3"
+                      stroke-linecap="round"
+                    />
+                    <!-- Animated Falling Teardrop -->
+                    <path
+                      class="sad-teardrop"
+                      d="M10.5 18.5C10.5 18.5 8.5 21.4 8.5 22.8C8.5 23.9 9.4 24.8 10.5 24.8C11.6 24.8 12.5 23.9 12.5 22.8C12.5 21.4 10.5 18.5 10.5 18.5Z"
+                      fill="#0284c7"
+                    />
+                  </g>
+                </svg>
+              </span>
+            </button>
+
+            <button
+              id="moodHappyLabel"
+              type="button"
+              class="text-xs sm:text-sm font-bold tracking-wide text-sky-950 hover:text-amber-600 transition-colors cursor-pointer bg-transparent border-0 p-0"
+            >
+              Happy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sticky Apple-Style Scrollytelling Keepsake Showcase -->
+    <section id="scrollySection" data-reveal class="relative min-h-[160vh] mb-16 sm:mb-24">
+      <div class="sticky top-24 sm:top-28">
+        <div class="liquid-glass hover-tilt-card rounded-[2.5rem] p-7 sm:p-11 md:p-14 grid grid-cols-1 md:grid-cols-12 gap-7 sm:gap-10 items-center overflow-hidden">
+          <!-- Left Liquid Morphing Prism Visual with Orbiting Glass Rings -->
+          <div class="md:col-span-5 flex flex-col items-center justify-center relative z-10">
+            <div class="relative w-48 h-48 sm:w-60 sm:h-60 flex items-center justify-center">
+              <!-- Outer Orbiting Ring -->
+              <div
+                id="prismOuterRing"
+                aria-hidden="true"
+                class="prism-orbit-outer absolute inset-0 rounded-full border border-dashed border-sky-400/70 transition-transform duration-300"
+              >
+                <span class="w-3 h-3 rounded-full bg-white shadow-md absolute -top-1.5 left-1/2 -translate-x-1/2"></span>
+              </div>
+              <!-- Inner Orbiting Ring -->
+              <div
+                id="prismInnerRing"
+                aria-hidden="true"
+                class="prism-orbit-inner absolute inset-4 rounded-full border border-white/85 transition-transform duration-300"
+              >
+                <span class="w-2.5 h-2.5 rounded-full bg-sky-400 shadow absolute -bottom-1 left-1/2 -translate-x-1/2"></span>
+              </div>
+
+              <!-- Central Continuous Liquid Morphing Prism Square -->
+              <div
+                id="prismOrb"
+                class="liquid-morph-square w-36 h-36 sm:w-44 sm:h-44 bg-gradient-to-br from-sky-300 via-blue-400 to-indigo-500 border-2 border-white/90 flex items-center justify-center text-6xl sm:text-7xl transition-all duration-500 select-none"
+              >
+                💐
+              </div>
+            </div>
+
+            <span
+              id="chapterPill"
+              class="mt-4 px-4 py-1.5 rounded-full bg-sky-50/85 border border-white text-xs font-semibold text-sky-950 shadow-sm transition-all duration-300"
+            >
+              Chapter 01 • Midnight Bloom
+            </span>
+          </div>
+
+          <!-- Right Dynamic Chapter Copy -->
+          <div id="chapterTextBox" class="md:col-span-7 text-center md:text-left relative z-10 transition-all duration-300">
+            <h2
+              id="chapterTitle"
+              class="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 mb-3.5 transition-all duration-300"
+            >
+              A Fresh Bouquet Every Midnight
+            </h2>
+            <p
+              id="chapterBody"
+              class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6"
+            >
+              Each time the clock strikes 00:00 in your local timezone, a brand-new flower photo is sealed beneath a lucky silver scratch card—ready for you to uncover.
+            </p>
+            <div class="flex items-center justify-center md:justify-start gap-2.5">
+              <span id="dot1" class="h-2.5 w-9 rounded-full bg-sky-600 transition-all duration-300"></span>
+              <span id="dot2" class="h-2.5 w-2.5 rounded-full bg-sky-300 transition-all duration-300"></span>
+              <span id="dot3" class="h-2.5 w-2.5 rounded-full bg-sky-300 transition-all duration-300"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two-Column Feature Cards with Liquid Morphing Squares -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-7 mb-16">
+      <div
+        data-reveal
+        class="group liquid-glass hover-tilt-card rounded-[2.25rem] p-7 sm:p-9 flex flex-col justify-between"
+      >
+        <div class="relative z-10">
+          <div class="hover-icon-float w-16 h-16 liquid-morph-square bg-gradient-to-br from-sky-300/80 via-blue-400/50 to-white border border-white flex items-center justify-center text-3xl mb-5 transition-all duration-500">
+            🎟️
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 mb-2.5 transition-colors group-hover:text-sky-950">
+            Two Lucky Scratch Tickets
+          </h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+            Scratch away the metallic silver foil with your finger or cursor to reveal today’s flowers and a new song to fall in love with.
+          </p>
+        </div>
+        <div class="relative z-10">
+          <button
+            type="button"
+            onclick="switchPage('gift')"
+            class="liquid-pill magnetic-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-sky-950"
+          >
+            Go to Gift →
+          </button>
+        </div>
+      </div>
+
+      <div
+        data-reveal
+        class="group liquid-glass hover-tilt-card rounded-[2.25rem] p-7 sm:p-9 flex flex-col justify-between"
+      >
+        <div class="relative z-10">
+          <div class="hover-icon-float w-16 h-16 liquid-morph-square liquid-morph-square-delay bg-gradient-to-br from-blue-400/75 via-indigo-400/45 to-white border border-white flex items-center justify-center text-3xl mb-5 transition-all duration-500">
+            🎨
+          </div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900 mb-2.5 transition-colors group-hover:text-indigo-950">
+            An Open Wall for Friends
+          </h3>
+          <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+            Generate an invite link so friends can enter their name, sketch a doodle, write a message, or do both—saved directly on your wall.
+          </p>
+        </div>
+        <div class="relative z-10">
+          <button
+            type="button"
+            onclick="switchPage('wall')"
+            class="liquid-pill magnetic-pill px-5 py-2.5 rounded-xl text-sm font-semibold text-indigo-950"
+          >
+            Open My Wall →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Matching Buttons: "read a note" & "don't touch me" -->
+    <section data-reveal class="flex flex-wrap items-center justify-center gap-4 sm:gap-5 pt-2">
+      <button
+        id="openTextPageBtn"
+        type="button"
+        onclick="switchPage('note')"
+        class="liquid-pill magnetic-pill px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-slate-800 hover:text-sky-950"
+      >
+        read a note
+      </button>
+      <button
+        id="dontTouchBtn"
+        type="button"
+        class="liquid-pill magnetic-pill px-6 py-3 rounded-full text-xs sm:text-sm font-semibold tracking-wide text-slate-800 hover:text-rose-700"
+      >
+        don't touch me
+      </button>
+    </section>
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 2: TEXT-ONLY READING PAGE                                        -->
+  <!-- ===================================================================== -->
+  <section id="page-note" class="page-section relative z-10 px-4 sm:px-6 pt-8 sm:pt-12 pb-20 max-w-2xl mx-auto">
+    <article data-reveal class="liquid-glass-strong rounded-[2.25rem] p-7 sm:p-12 text-slate-800">
+      <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 mb-6">
+       I lied 😋
+      </h2>
+      <div class="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700">
+        <p>
+         You can read this whenever you want.
+        </p>
+        <p>
+          I made this website to remind you to smile more. Life is wonderful only you need to find your peace. Invite your friends to write on your own wall. I m sure people have to say a lot of nice things about you.
+        </p>
+        <p>
+          Whether you came here to uncover today’s flowers, discover an unexpected song from somewhere far away, or see small sketch on the wall, remember that you have a lot of baeutiful things inn your life.
+          I hope this website brings you joy.
+        </p>
+      </div>
+      <div class="mt-8 pt-6 border-t border-sky-200/70">
+        <button
+          type="button"
+          onclick="switchPage('home')"
+          class="text-sm font-semibold text-sky-800 hover:text-sky-950 underline underline-offset-4 cursor-pointer bg-transparent border-0 p-0"
+        >
+          ← Back to Welcome
+        </button>
+      </div>
+    </article>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 3: GIFT (DAILY FLOWERS + WORLDWIDE HIDDEN-GEM SONG)              -->
+  <!-- ===================================================================== -->
+  <section id="page-gift" class="page-section relative z-10 px-4 sm:px-6 pt-6 sm:pt-10 pb-20 max-w-4xl mx-auto space-y-8">
+    <!-- Local Timezone, Live Clock & Midnight Reset Countdown -->
+    <div data-reveal class="liquid-glass rounded-[2rem] p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="relative z-10">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-900">
+          Your Local Time (<span id="userTimezoneLabel">Local</span>)
+        </div>
+        <div id="liveLocalClock" class="text-2xl sm:text-3xl font-bold text-slate-900 tabular-nums mt-0.5">
+          --:--:--
+        </div>
+      </div>
+      <div class="relative z-10 px-4 py-2.5 rounded-2xl bg-sky-50/80 border border-white text-center sm:text-right shadow-sm">
+        <div class="text-xs font-medium text-slate-600">Next Midnight Reset In</div>
+        <div id="midnightCountdown" class="text-base sm:text-lg font-bold text-indigo-950 tabular-nums">
+          --h --m --s
+        </div>
+      </div>
+    </div>
+
+    <!-- SCRATCH CARD 1: DAILY PEXELS FLOWERS -->
+    <div data-reveal class="liquid-glass rounded-[2.25rem] p-6 sm:p-9 text-center">
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span
+          id="scratchProgressBadge"
+          class="px-3.5 py-1.5 rounded-full bg-sky-50/85 border border-white text-xs font-semibold text-sky-950"
+        >
+          Wrapped • 0% scratched
+        </span>
+        <div class="flex items-center gap-2">
+         
+         
+        </div>
+      </div>
+
+      <h2 class="relative z-10 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mb-1.5">
+        Today’s Bouquet
+      </h2>
+      <p id="giftInstructionText" class="relative z-10 text-sm sm:text-base text-slate-700 mb-5">
+        Scratch the lucky silver foil with your finger or mouse to reveal today’s flowers!
+      </p>
+
+      <!-- Flower Photo + Interactive Scratch Foil Overlay -->
+      <div
+        id="flowerTicketFrame"
+        class="relative z-10 w-full max-w-md aspect-square mx-auto rounded-[1.75rem] overflow-hidden shadow-2xl border-4 border-white bg-sky-50"
+      >
+        <img
+          id="flowerImage"
+          src=""
+          alt="Daily bouquet of flowers"
+          class="w-full h-full object-cover block select-none transition-opacity duration-300"
+        />
+        <canvas
+          id="scratchCanvas"
+          class="absolute inset-0 w-full h-full cursor-pointer transition-opacity duration-500 z-10 touch-none select-none"
+        ></canvas>
+      </div>
+    </div>
+
+    <!-- SCRATCH CARD 2: RANDOM WORLDWIDE SONG INCLUDING HIDDEN GEMS (NEVER REPEATS) -->
+    <div data-reveal class="liquid-glass rounded-[2.25rem] p-6 sm:p-9 text-center">
+      <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 mb-4">
+        <span
+          id="songScratchProgressBadge"
+          class="px-3.5 py-1.5 rounded-full bg-sky-50/85 border border-white text-xs font-semibold text-indigo-950"
+        >
+          Wrapped • 0% scratched
+        </span>
+        <div class="flex items-center gap-2">
+         
+        
+        </div>
+      </div>
+
+      <h2 class="relative z-10 font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mb-1.5">
+        Random Song Around the World
+      </h2>
+      <p id="songInstructionText" class="relative z-10 text-sm sm:text-base text-slate-700 mb-5">
+        Scratch the lucky ticket below to reveal a random song—from global hits to underground hidden gems (never repeats)!
+      </p>
+
+      <!-- Song Cover + Song Name + Spotify & YouTube Buttons + Scratch Foil Overlay -->
+      <div
+        id="songTicketFrame"
+        class="relative z-10 w-full max-w-md mx-auto rounded-[1.75rem] overflow-hidden shadow-2xl border-4 border-white bg-gradient-to-b from-slate-900 via-sky-950 to-slate-950 text-white"
+      >
+        <div class="relative p-6 sm:p-7 flex flex-col items-center text-center">
+          <div
+            aria-hidden="true"
+            class="w-44 h-44 rounded-full bg-sky-400/25 blur-2xl absolute top-6 pointer-events-none"
+          ></div>
+
+          <!-- Song Cover Art -->
+          <div class="relative w-44 h-44 sm:w-48 sm:h-48 rounded-2xl overflow-hidden shadow-2xl border-2 border-white/25 bg-slate-800 mb-4 shrink-0">
+            <img
+              id="songCoverImg"
+              src=""
+              alt="Song cover art"
+              class="w-full h-full object-cover block select-none"
+            />
+          </div>
+
+          <!-- Song Title & Artist / Country -->
+          <div class="w-full max-w-xs mb-5">
+            <h3
+              id="songTitleDisplay"
+              class="font-serif text-xl sm:text-2xl font-semibold text-white leading-snug line-clamp-2"
+            >
+              Loading world song...
+            </h3>
+            <p
+              id="songArtistDisplay"
+              class="text-xs sm:text-sm font-medium text-sky-200/90 mt-1 truncate"
+            >
+              Worldwide Music Discovery
+            </p>
+          </div>
+
+          <!-- Open on Spotify & Open on YouTube Buttons -->
+          <div class="w-full grid grid-cols-2 gap-2.5 sm:gap-3">
+            <a
+              id="openSpotifySongBtn"
+              href="https://open.spotify.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-3 rounded-2xl bg-[#1DB954] hover:bg-[#1ed760] text-slate-950 text-xs sm:text-sm font-bold shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95"
+            >
+              <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/>
+              </svg>
+              <span>Spotify</span>
+            </a>
+
+            <a
+              id="openYoutubeSongBtn"
+              href="https://www.youtube.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="px-3.5 py-3 rounded-2xl bg-[#FF0000] hover:bg-[#ff2626] text-white text-xs sm:text-sm font-bold shadow-lg flex items-center justify-center gap-2 transition-transform active:scale-95"
+            >
+              <svg class="w-4 h-4 shrink-0 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/>
+              </svg>
+              <span>YouTube</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Interactive Scratch Foil Canvas -->
+        <canvas
+          id="songScratchCanvas"
+          class="absolute inset-0 w-full h-full cursor-pointer transition-opacity duration-500 z-10 touch-none select-none"
+        ></canvas>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- PAGE 4: MY WALL (OWNER VIEW + GUEST INVITE FLOW)                      -->
+  <!-- ===================================================================== -->
+  <section id="page-wall" class="page-section relative z-10 px-4 sm:px-6 pt-6 sm:pt-10 pb-20 max-w-5xl mx-auto">
+    <!-- Toast Status Banner -->
+    <div
+      id="wallToastBanner"
+      class="hidden mb-5 px-5 py-3 rounded-2xl liquid-glass-strong text-sm font-semibold text-sky-950 text-center shadow-lg"
+    ></div>
+
+    <!-- OWNER VIEW -->
+    <div id="wallOwnerView" class="space-y-7">
+      <div data-reveal class="liquid-glass rounded-[2.25rem] p-6 sm:p-9 flex flex-col md:flex-row items-center justify-between gap-5">
+        <div class="relative z-10 text-center md:text-left">
+          <span class="inline-block px-3 py-1 rounded-full bg-sky-50/85 border border-white text-xs font-semibold text-sky-950 mb-2">
+            Owner Dashboard
+          </span>
+          <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-slate-900 mb-1.5">
+            My Shared Wall
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 max-w-xl">
+            Create an invite link to send to friends. Anyone opening your invite link can enter their name and choose to draw, write, or do both.
+          </p>
+        </div>
+
+        <div class="relative z-10 flex flex-wrap items-center justify-center gap-3 shrink-0">
+          <button
+            id="createInviteLinkBtn"
+            type="button"
+            class="shimmer-btn px-5 py-3 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm shadow-lg transition-all active:scale-95"
+          >
+            🔗 Create Invite Link
+          </button>
+         
+        </div>
+      </div>
+
+      <!-- Generated Invite Link Box -->
+      <div id="inviteLinkBox" class="hidden liquid-glass-strong rounded-[1.75rem] p-5 sm:p-6 modal-card-animate">
+        <div class="text-xs font-semibold uppercase tracking-wider text-sky-950 mb-2">
+          Shareable Guest Invite Link (Copied!)
+        </div>
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+          <input
+            id="inviteLinkInput"
+            type="text"
+            readonly
+            class="flex-1 px-4 py-2.5 rounded-xl bg-white/90 border border-white text-xs sm:text-sm text-slate-800 font-mono focus:outline-none"
+          />
+          <button
+            id="copyInviteAgainBtn"
+            type="button"
+            class="px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-xs sm:text-sm font-semibold transition-colors"
+          >
+            Copy Link
+          </button>
+        </div>
+      </div>
+
+      <!-- Wall Contributions Gallery -->
+      <div data-reveal>
+        <div class="flex items-center justify-between mb-4 px-1">
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slate-900">
+            What Others Drew &amp; Wrote (<span id="wallCountLabel">0</span>)
+          </h3>
+        </div>
+
+        <div id="wallEmptyState" class="liquid-glass rounded-[2rem] p-10 text-center text-slate-700">
+          <div class="relative z-10">
+            <div class="text-4xl mb-3 float-badge-1">🖼️</div>
+            <p class="font-semibold text-slate-900 mb-1">Your wall is waiting for its first visitor</p>
+            <p class="text-sm text-slate-600">
+              Click <strong>Create Invite Link</strong> above or <strong>Preview Guest View</strong> to add a drawing or note.
+            </p>
+          </div>
+        </div>
+
+        <div
+          id="wallEntriesGrid"
+          class="grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6"
+        ></div>
+      </div>
+    </div>
+
+    <!-- GUEST INVITE VIEW -->
+    <div id="wallGuestView" class="hidden max-w-2xl mx-auto">
+      <div class="liquid-glass-strong modal-card-animate rounded-[2.25rem] p-6 sm:p-9">
+        <div class="flex items-center justify-between gap-2 mb-5">
+          <span class="px-3 py-1 rounded-full bg-sky-500/15 border border-white text-xs font-semibold text-sky-950">
+            Guest Wall Invitation
+          </span>
+          <button
+            id="exitGuestPreviewBtn"
+            type="button"
+            class="text-xs font-semibold text-slate-700 hover:text-slate-950 underline underline-offset-4 bg-transparent border-0 cursor-pointer"
+          >
+            Back to Owner Wall
+          </button>
+        </div>
+
+        <!-- STEP 1: ENTER NAME FIRST -->
+        <div id="guestStepName">
+          <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mb-2">
+            You’re Invited to Leave Something on the Wall
+          </h2>
+          <p class="text-sm sm:text-base text-slate-700 mb-6">
+            First, please enter your name so the wall owner knows who created it.
+          </p>
+          <label for="guestNameInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-700 mb-2">
+            Your Name
+          </label>
+          <input
+            id="guestNameInput"
+            type="text"
+            maxlength="40"
+            placeholder="e.g. Alex"
+            class="w-full px-4 py-3.5 rounded-2xl bg-white/90 border border-white text-slate-900 text-base shadow-inner focus:outline-none focus:ring-2 focus:ring-sky-400 mb-4"
+          />
+          <p id="guestNameError" class="hidden text-xs font-semibold text-rose-600 mb-3">
+            Please enter your name to continue.
+          </p>
+          <button
+            id="guestContinueBtn"
+            type="button"
+            class="shimmer-btn w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm sm:text-base shadow-lg transition-all active:scale-95"
+          >
+            Continue →
+          </button>
+        </div>
+
+        <!-- STEP 2: CHOOSE DRAW, WRITE, OR BOTH -->
+        <div id="guestStepCreate" class="hidden space-y-5">
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-900">
+              Hi, <span id="guestGreetingName" class="text-sky-700">Friend</span>!
+            </h2>
+            <p class="text-sm text-slate-700 mt-1">
+              Choose whether you want to <strong>Draw</strong>, <strong>Write</strong>, or do <strong>Both</strong> on the wall.
+            </p>
+          </div>
+
+          <!-- Mode Selector Pills -->
+          <div class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-sky-100/70 border border-white">
+            <button
+              type="button"
+              data-guest-mode="draw"
+              class="guest-mode-btn py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-600 text-white shadow"
+            >
+              🎨 Draw
+            </button>
+            <button
+              type="button"
+              data-guest-mode="write"
+              class="guest-mode-btn py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-700 hover:bg-white/70"
+            >
+              ✍️ Write
+            </button>
+            <button
+              type="button"
+              data-guest-mode="both"
+              class="guest-mode-btn py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-700 hover:bg-white/70"
+            >
+              ✨ Both
+            </button>
+          </div>
+
+          <!-- Drawing Studio -->
+          <div id="guestDrawContainer" class="space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5" id="brushColorPalette">
+                <button type="button" data-color="#0f172a" class="w-7 h-7 rounded-full bg-slate-900 border-2 border-white shadow ring-2 ring-sky-500 transition-transform hover:scale-110" aria-label="Black brush"></button>
+                <button type="button" data-color="#0284c7" class="w-7 h-7 rounded-full bg-sky-600 border-2 border-white shadow transition-transform hover:scale-110" aria-label="Sky brush"></button>
+                <button type="button" data-color="#e11d48" class="w-7 h-7 rounded-full bg-rose-600 border-2 border-white shadow transition-transform hover:scale-110" aria-label="Rose brush"></button>
+                <button type="button" data-color="#16a34a" class="w-7 h-7 rounded-full bg-green-600 border-2 border-white shadow transition-transform hover:scale-110" aria-label="Green brush"></button>
+                <button type="button" data-color="#d97706" class="w-7 h-7 rounded-full bg-amber-600 border-2 border-white shadow transition-transform hover:scale-110" aria-label="Amber brush"></button>
+                <button type="button" data-color="#7c3aed" class="w-7 h-7 rounded-full bg-violet-600 border-2 border-white shadow transition-transform hover:scale-110" aria-label="Violet brush"></button>
+                <button type="button" data-color="#ffffff" class="w-7 h-7 rounded-full bg-white border-2 border-slate-300 shadow transition-transform hover:scale-110 flex items-center justify-center text-[10px] font-bold text-slate-600" aria-label="Eraser" title="Eraser">E</button>
+              </div>
+
+              <div class="flex items-center gap-2">
+                <input
+                  id="brushSizeInput"
+                  type="range"
+                  min="2"
+                  max="18"
+                  value="5"
+                  aria-label="Brush size"
+                  class="w-20 accent-sky-600"
+                />
+                <button
+                  id="clearGuestCanvasBtn"
+                  type="button"
+                  class="px-3 py-1.5 rounded-xl bg-white/85 border border-white text-xs font-semibold text-slate-700 hover:text-rose-700"
+                >
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <div class="w-full aspect-[4/3] rounded-2xl overflow-hidden bg-white border-2 border-white shadow-inner">
+              <canvas
+                id="guestDrawCanvas"
+                class="w-full h-full block cursor-crosshair touch-none select-none"
+              ></canvas>
+            </div>
+          </div>
+
+          <!-- Writing Studio -->
+          <div id="guestWriteContainer" class="hidden space-y-2">
+            <label for="guestMessageInput" class="block text-xs font-semibold uppercase tracking-wider text-slate-700">
+              Your Note for the Wall
+            </label>
+            <textarea
+              id="guestMessageInput"
+              rows="4"
+              maxlength="400"
+              placeholder="Write something kind, funny, or memorable..."
+              class="w-full px-4 py-3 rounded-2xl bg-white/90 border border-white text-slate-900 text-sm sm:text-base shadow-inner focus:outline-none focus:ring-2 focus:ring-sky-400"
+            ></textarea>
+          </div>
+
+          <p id="guestSubmitError" class="hidden text-xs font-semibold text-rose-600"></p>
+
+          <button
+            id="saveToWallBtn"
+            type="button"
+            class="shimmer-btn w-full py-3.5 px-6 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-500 hover:from-sky-400 hover:to-indigo-400 text-white font-semibold text-sm sm:text-base shadow-lg transition-all active:scale-95"
+          >
+            Save to My Wall ✨
+          </button>
+        </div>
+
+        <!-- STEP 3: INVITED GUEST CONFIRMATION (KEEPS GUESTS OFF OWNER WALL) -->
+        <div id="guestStepDone" class="hidden text-center py-4 space-y-5">
+          <div class="w-16 h-16 mx-auto liquid-morph-square bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-500 text-white flex items-center justify-center text-3xl shadow-xl">
+            ✨
+          </div>
+          <div>
+            <h2 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-900">
+              Thank You, <span id="guestDoneName" class="text-sky-700">Friend</span>!
+            </h2>
+            <p class="text-sm sm:text-base text-slate-700 mt-2 max-w-md mx-auto leading-relaxed">
+              Your creation has been saved to the wall. You can close this page now or add another drawing or note below.
+            </p>
+          </div>
+          <button
+            id="guestAddAnotherBtn"
+            type="button"
+            class="liquid-pill px-6 py-3 rounded-2xl text-sm font-semibold text-sky-950"
+          >
+            🎨 Draw or Write Another
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Full-Size Drawing Lightbox Modal -->
+  <div
+    id="drawingLightboxModal"
+    class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="liquid-glass-strong modal-card-animate max-w-xl w-full rounded-[2rem] p-5 sm:p-6 text-center">
+      <div class="flex items-center justify-between mb-3">
+        <h4 id="lightboxAuthorTitle" class="font-serif text-lg font-semibold text-slate-900">
+          Drawing
+        </h4>
+        <button
+          id="closeLightboxBtn"
+          type="button"
+          class="px-3 py-1 rounded-full bg-white/85 text-xs font-semibold text-slate-800"
+        >
+          Close ✕
+        </button>
+      </div>
+      <img
+        id="lightboxDrawingImg"
+        src=""
+        alt="Full size wall drawing"
+        class="w-full rounded-2xl bg-white border border-white shadow-md mb-4"
+      />
+      <a
+        id="downloadDrawingLink"
+        href="#"
+        download="wall-drawing.png"
+        class="inline-block px-5 py-2.5 rounded-xl bg-sky-600 text-white text-xs sm:text-sm font-semibold"
+      >
+        Download PNG
+      </a>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- "DON'T TOUCH ME" CHAOS LAYER & "CURIOSITY KILLED THE CAT" MODAL       -->
+  <!-- ===================================================================== -->
+  <div id="chaosLayer" class="fixed inset-0 pointer-events-none z-[70] overflow-hidden"></div>
+
+  <div
+    id="pleaseStopContainer"
+    class="fixed bottom-8 left-1/2 -translate-x-1/2 z-[80] hidden"
+  >
+    <button
+      id="pleaseStopBtn"
+      type="button"
+      class="px-7 py-3.5 rounded-full bg-slate-900/90 hover:bg-slate-900 text-white font-semibold text-sm sm:text-base shadow-2xl border border-white/30 backdrop-blur-md transition-transform active:scale-95"
+    >
+      please stop
+    </button>
+  </div>
+
+  <div
+    id="iToldYouModal"
+    class="fixed inset-0 z-[95] hidden items-center justify-center p-4 bg-slate-950/50 backdrop-blur-md"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="liquid-glass-strong modal-card-animate max-w-sm w-full rounded-[2rem] p-7 sm:p-8 text-center">
+      <div class="text-4xl mb-3">🐈‍⬛</div>
+      <h3 class="font-serif text-2xl sm:text-3xl font-semibold text-slate-900 mb-2">
+        I told you.
+      </h3>
+      <p class="text-sm sm:text-base text-slate-700 leading-relaxed mb-6">
+        Curiosity killed the cat, I hope you learned your lesson.
+      </p>
+      <button
+        id="closeIToldYouBtn"
+        type="button"
+        class="w-full py-3 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-semibold text-sm shadow-lg transition-all active:scale-95"
+      >
+        Okay, I learned my lesson
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- COMPLETE APPLICATION LOGIC                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /* -------------------------------------------------------------------
+       * 0. INTERACTIVE SPECULAR GLARE, MAGNETIC PILLS, 3D HOVER & SCROLL REVEAL
+       * ------------------------------------------------------------------- */
+      document.querySelectorAll('.liquid-glass').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${e.clientY - rect.top}px`);
+          card.style.setProperty('--glare-opacity', '1');
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.setProperty('--glare-opacity', '0');
+        });
+      });
+
+      // Subtle 3D tilt on hover-tilt-card containers
+      document.querySelectorAll('.hover-tilt-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width - 0.5;
+          const relY = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = `perspective(1100px) rotateX(${(-relY * 5.5).toFixed(2)}deg) rotateY(${(relX * 5.5).toFixed(2)}deg) translateY(-4px)`;
+        });
+        card.addEventListener('pointerleave', () => {
+          card.style.transform = '';
+        });
+      });
+
+      // Magnetic hover pull on interactive pills & CTA buttons
+      document.querySelectorAll('.magnetic-pill').forEach((btn) => {
+        btn.addEventListener('pointermove', (e) => {
+          const rect = btn.getBoundingClientRect();
+          const dx = (e.clientX - (rect.left + rect.width / 2)) * 0.18;
+          const dy = (e.clientY - (rect.top + rect.height / 2)) * 0.22;
+          btn.style.transform = `translate(${dx.toFixed(1)}px, ${(dy - 2).toFixed(1)}px) scale(1.025)`;
+        });
+        btn.addEventListener('pointerleave', () => {
+          btn.style.transform = '';
+        });
+      });
+
+      // Top Luminous Scroll Progress & Ambient Orb Parallax
+      const scrollProgressBar = document.getElementById('scrollProgressBar');
+      const ambientOrbs = document.querySelectorAll('.ambient-orb');
+      let lastScrollY = window.scrollY || 0;
+      let scrollVelocity = 0;
+
+      function handleGlobalScrollEffects() {
+        const currentY = window.scrollY || 0;
+        scrollVelocity = Math.min(28, Math.abs(currentY - lastScrollY));
+        lastScrollY = currentY;
+
+        const docHeight = Math.max(
+          1,
+          document.documentElement.scrollHeight - window.innerHeight
+        );
+        const pct = Math.min(100, Math.max(0, (currentY / docHeight) * 100));
+        if (scrollProgressBar) {
+          scrollProgressBar.style.width = `${pct.toFixed(2)}%`;
+        }
+
+        ambientOrbs.forEach((orb, index) => {
+          const factor = (index + 1) * 0.045;
+          orb.style.marginTop = `${(-currentY * factor).toFixed(1)}px`;
+        });
+      }
+
+      window.addEventListener('scroll', handleGlobalScrollEffects, { passive: true });
+
+      const revealElements = document.querySelectorAll('[data-reveal]');
+      if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('is-revealed');
+                revealObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealElements.forEach((el) => revealObserver.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('is-revealed'));
+      }
+
+      /* -------------------------------------------------------------------
+       * 1. FIRST-ENTRY-EVER MODAL
+       * ------------------------------------------------------------------- */
+      const FIRST_ENTRY_KEY = 'liquid_glass_first_entry_seen_v1';
+      const firstEntryModal = document.getElementById('firstEntryModal');
+      const dismissFirstEntryBtn = document.getElementById('dismissFirstEntryBtn');
+
+      try {
+        const isInvitedVisitor = typeof window.isInviteGuestLink === 'function' && window.isInviteGuestLink();
+        if (!isInvitedVisitor && !localStorage.getItem(FIRST_ENTRY_KEY) && firstEntryModal) {
+          firstEntryModal.classList.remove('hidden');
+          firstEntryModal.classList.add('flex');
+        }
+      } catch (e) {
+        // Ignore storage errors in restricted iframes
+      }
+
+      if (dismissFirstEntryBtn && firstEntryModal) {
+        dismissFirstEntryBtn.addEventListener('click', () => {
+          firstEntryModal.classList.add('hidden');
+          firstEntryModal.classList.remove('flex');
+          try {
+            localStorage.setItem(FIRST_ENTRY_KEY, '1');
+          } catch (e) {
+            // Ignore
+          }
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 2. SAD (LEFT) <-> HAPPY (RIGHT) MOOD TOGGLE WITH COOL ANIMATION
+       * ------------------------------------------------------------------- */
+      const MOOD_PREF_KEY = 'liquid_glass_mood_state_v1';
+      const moodToggleBtn = document.getElementById('moodToggleBtn');
+      const moodKnob = document.getElementById('moodKnob');
+      const moodSadLabel = document.getElementById('moodSadLabel');
+      const moodHappyLabel = document.getElementById('moodHappyLabel');
+      const happyFaceSvg = document.getElementById('happyFaceSvg');
+      const sadFaceSvg = document.getElementById('sadFaceSvg');
+
+      let currentMood = 'happy'; // 'happy' = right, 'sad' = left
+
+      function spawnMoodParticles(isHappy) {
+        if (!moodToggleBtn) return;
+        const rect = moodToggleBtn.getBoundingClientRect();
+        const originX = rect.left + (isHappy ? rect.width * 0.75 : rect.width * 0.25);
+        const originY = rect.top + rect.height * 0.5;
+        const icons = isHappy ? ['✨', '☀️', '💛', '🌟', '🫧'] : ['💧', '🌧️', '💙', '🫧', '☁️'];
+
+        for (let i = 0; i < 12; i++) {
+          const el = document.createElement('span');
+          el.className = 'mood-particle';
+          el.textContent = icons[i % icons.length];
+          el.style.left = `${originX}px`;
+          el.style.top = `${originY}px`;
+          const angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.4 - 0.2);
+          const dist = 36 + Math.random() * 48;
+          const tx = Math.cos(angle) * dist;
+          const ty = isHappy
+            ? Math.sin(angle) * dist - 22
+            : Math.abs(Math.sin(angle)) * dist + 18;
+          el.style.setProperty('--tx', `${tx.toFixed(1)}px`);
+          el.style.setProperty('--ty', `${ty.toFixed(1)}px`);
+          document.body.appendChild(el);
+          setTimeout(() => el.remove(), 880);
+        }
+      }
+
+      function applyMoodState(mode, animateBurst = false) {
+        currentMood = mode === 'sad' ? 'sad' : 'happy';
+        const isHappy = currentMood === 'happy';
+
+        if (moodToggleBtn) {
+          moodToggleBtn.setAttribute('aria-checked', isHappy ? 'true' : 'false');
+        }
+
+        if (moodKnob && animateBurst) {
+          moodKnob.classList.remove('is-bouncing');
+          void moodKnob.offsetWidth; // trigger reflow for elastic squash replay
+          moodKnob.classList.add('is-bouncing');
+        }
+
+        if (happyFaceSvg && sadFaceSvg) {
+          if (isHappy) {
+            happyFaceSvg.classList.remove('opacity-0');
+            sadFaceSvg.classList.add('opacity-0');
+          } else {
+            happyFaceSvg.classList.add('opacity-0');
+            sadFaceSvg.classList.remove('opacity-0');
+          }
+        }
+
+        if (moodSadLabel && moodHappyLabel) {
+          if (isHappy) {
+            moodSadLabel.className =
+              'text-xs sm:text-sm font-bold tracking-wide text-slate-500 hover:text-indigo-950 transition-colors cursor-pointer bg-transparent border-0 p-0';
+            moodHappyLabel.className =
+              'text-xs sm:text-sm font-bold tracking-wide text-sky-950 hover:text-amber-600 transition-colors cursor-pointer bg-transparent border-0 p-0';
+          } else {
+            moodSadLabel.className =
+              'text-xs sm:text-sm font-bold tracking-wide text-indigo-950 transition-colors cursor-pointer bg-transparent border-0 p-0';
+            moodHappyLabel.className =
+              'text-xs sm:text-sm font-bold tracking-wide text-slate-500 hover:text-sky-950 transition-colors cursor-pointer bg-transparent border-0 p-0';
+          }
+        }
+
+        if (isHappy) {
+          document.body.classList.remove('mood-sad');
+        } else {
+          document.body.classList.add('mood-sad');
+        }
+
+        if (animateBurst) {
+          spawnMoodParticles(isHappy);
+        }
+
+        try {
+          localStorage.setItem(MOOD_PREF_KEY, currentMood);
+        } catch (e) {
+          // Ignore storage errors
+        }
+      }
+
+      try {
+        const savedMood = localStorage.getItem(MOOD_PREF_KEY);
+        if (savedMood === 'sad' || savedMood === 'happy') {
+          applyMoodState(savedMood, false);
+        }
+      } catch (e) {
+        // Ignore
+      }
+
+      if (moodToggleBtn) {
+        moodToggleBtn.addEventListener('click', () => {
+          applyMoodState(currentMood === 'happy' ? 'sad' : 'happy', true);
+        });
+      }
+
+      if (moodSadLabel) {
+        moodSadLabel.addEventListener('click', () => {
+          if (currentMood !== 'sad') applyMoodState('sad', true);
+        });
+      }
+
+      if (moodHappyLabel) {
+        moodHappyLabel.addEventListener('click', () => {
+          if (currentMood !== 'happy') applyMoodState('happy', true);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 3. FULL-SITE 60FPS GLACIAL AURORA & PRISMATIC SILK FLOWFIELD CANVAS
+       * ------------------------------------------------------------------- */
+      const welcomeCanvas = document.getElementById('welcomeLiveCanvas');
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      window.addEventListener(
+        'pointermove',
+        (e) => {
+          pointer.x = e.clientX;
+          pointer.y = e.clientY;
+          pointer.active = true;
+        },
+        { passive: true }
+      );
+
+      if (welcomeCanvas) {
+        const wCtx = welcomeCanvas.getContext('2d');
+        let waveTime = 0;
+
+        // Harmonic silk flowfield strands (no bubbles)
+        const silkStrands = Array.from({ length: 28 }, (_, idx) => ({
+          phase: idx * 0.47,
+          baseRatioY: (idx + 0.5) / 28,
+          amplitude: 26 + (idx % 5) * 14,
+          frequency: 0.0018 + (idx % 4) * 0.00055,
+          speed: 0.65 + (idx % 6) * 0.14,
+          hueType: idx % 3,
+          width: 1.1 + (idx % 3) * 0.65,
+        }));
+
+        // Crisp 4-point celestial starlight glints
+        const starGlints = Array.from({ length: 34 }, (_, idx) => ({
+          rx: ((idx * 73) % 100) / 100,
+          ry: ((idx * 41) % 85) / 100,
+          size: 3.5 + (idx % 4) * 1.4,
+          twinkleOffset: idx * 0.9,
+        }));
+
+        // Gentle falling raindrops shown when Sad mood is toggled on
+        const sadRainDrops = Array.from({ length: 42 }, (_, idx) => ({
+          rx: ((idx * 37) % 100) / 100,
+          ry: ((idx * 53) % 100) / 100,
+          len: 12 + (idx % 4) * 5,
+          speed: 0.0045 + (idx % 5) * 0.0012,
+        }));
+
+        function resizeWelcomeCanvas() {
+          welcomeCanvas.width = window.innerWidth;
+          welcomeCanvas.height = window.innerHeight;
+        }
+
+        resizeWelcomeCanvas();
+        window.addEventListener('resize', resizeWelcomeCanvas);
+
+        function drawStarGlint(ctx, cx, cy, radius, alpha) {
+          if (alpha <= 0.02) return;
+          ctx.save();
+          ctx.translate(cx, cy);
+          ctx.fillStyle = `rgba(255, 255, 255, ${alpha.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.moveTo(0, -radius);
+          ctx.quadraticCurveTo(0, 0, radius, 0);
+          ctx.quadraticCurveTo(0, 0, 0, radius);
+          ctx.quadraticCurveTo(0, 0, -radius, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -radius);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+
+        function animateWelcomeCanvas() {
+          if (wCtx) {
+            const w = welcomeCanvas.width;
+            const h = welcomeCanvas.height;
+            wCtx.clearRect(0, 0, w, h);
+
+            scrollVelocity *= 0.92;
+            const speedBoost = 1 + scrollVelocity * 0.045;
+            waveTime += 0.012 * speedBoost;
+
+            // LAYER 1: Sweeping Northern Glacial Aurora Curtains
+            for (let curtain = 0; curtain < 3; curtain++) {
+              const topY = h * (0.06 + curtain * 0.24);
+              wCtx.beginPath();
+              wCtx.moveTo(0, topY);
+              for (let x = 0; x <= w + 28; x += 28) {
+                const fold =
+                  Math.sin(x * 0.0024 + waveTime * (0.9 + curtain * 0.18) + curtain * 1.7) * 58 +
+                  Math.cos(x * 0.0049 - waveTime * 0.72 + curtain) * 28;
+                wCtx.lineTo(x, topY + fold);
+              }
+              wCtx.lineTo(w, topY + 270);
+              wCtx.lineTo(0, topY + 270);
+              wCtx.closePath();
+
+              const auroraGrad = wCtx.createLinearGradient(0, topY - 40, 0, topY + 260);
+              if (currentMood === 'sad') {
+                auroraGrad.addColorStop(0, 'rgba(79, 70, 229, 0.22)');
+                auroraGrad.addColorStop(0.45, 'rgba(56, 189, 248, 0.11)');
+              } else if (curtain === 0) {
+                auroraGrad.addColorStop(0, 'rgba(14, 165, 233, 0.22)');
+                auroraGrad.addColorStop(0.45, 'rgba(45, 212, 191, 0.11)');
+              } else if (curtain === 1) {
+                auroraGrad.addColorStop(0, 'rgba(99, 102, 241, 0.18)');
+                auroraGrad.addColorStop(0.45, 'rgba(56, 189, 248, 0.10)');
+              } else {
+                auroraGrad.addColorStop(0, 'rgba(2, 132, 199, 0.16)');
+                auroraGrad.addColorStop(0.45, 'rgba(129, 140, 248, 0.08)');
+              }
+              auroraGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
+              wCtx.fillStyle = auroraGrad;
+              wCtx.fill();
+            }
+
+            // LAYER 2: Prismatic Silk Flowfield Strands Responding to Cursor/Touch
+            for (let i = 0; i < silkStrands.length; i++) {
+              const s = silkStrands[i];
+              const anchorY = h * s.baseRatioY;
+              wCtx.beginPath();
+
+              for (let x = -16; x <= w + 24; x += 24) {
+                const harmonic1 = Math.sin(x * s.frequency + waveTime * s.speed + s.phase) * s.amplitude;
+                const harmonic2 =
+                  Math.cos(x * (s.frequency * 1.85) - waveTime * (s.speed * 0.75) + s.phase) *
+                  (s.amplitude * 0.45);
+                let y = anchorY + harmonic1 + harmonic2;
+
+                if (pointer.active) {
+                  const dx = x - pointer.x;
+                  const dy = y - pointer.y;
+                  const dist = Math.hypot(dx, dy);
+                  if (dist < 220) {
+                    const deflect = Math.pow(1 - dist / 220, 2) * 44;
+                    y += dy >= 0 ? deflect : -deflect;
+                  }
+                }
+
+                if (x <= -16) {
+                  wCtx.moveTo(x, y);
+                } else {
+                  wCtx.lineTo(x, y);
+                }
+              }
+
+              const strandGrad = wCtx.createLinearGradient(0, 0, w, 0);
+              if (s.hueType === 0) {
+                strandGrad.addColorStop(0, 'rgba(255, 255, 255, 0.05)');
+                strandGrad.addColorStop(0.5, 'rgba(255, 255, 255, 0.34)');
+                strandGrad.addColorStop(1, 'rgba(56, 189, 248, 0.08)');
+              } else if (s.hueType === 1) {
+                strandGrad.addColorStop(0, 'rgba(14, 165, 233, 0.06)');
+                strandGrad.addColorStop(0.5, 'rgba(186, 230, 253, 0.36)');
+                strandGrad.addColorStop(1, 'rgba(99, 102, 241, 0.08)');
+              } else {
+                strandGrad.addColorStop(0, 'rgba(99, 102, 241, 0.05)');
+                strandGrad.addColorStop(0.5, 'rgba(224, 242, 254, 0.32)');
+                strandGrad.addColorStop(1, 'rgba(45, 212, 191, 0.08)');
+              }
+
+              wCtx.strokeStyle = strandGrad;
+              wCtx.lineWidth = s.width;
+              wCtx.stroke();
+            }
+
+            // LAYER 3: Subtle Twinkling Starlight Glints (Happy) or Gentle Glass Rain (Sad)
+            if (currentMood === 'sad') {
+              wCtx.strokeStyle = 'rgba(255, 255, 255, 0.35)';
+              wCtx.lineWidth = 1.25;
+              wCtx.lineCap = 'round';
+              for (let r = 0; r < sadRainDrops.length; r++) {
+                const drop = sadRainDrops[r];
+                drop.ry = (drop.ry + drop.speed) % 1;
+                drop.rx = (drop.rx - drop.speed * 0.22 + 1) % 1;
+                const rxPos = drop.rx * w;
+                const ryPos = drop.ry * h;
+                wCtx.beginPath();
+                wCtx.moveTo(rxPos, ryPos);
+                wCtx.lineTo(rxPos - 3, ryPos + drop.len);
+                wCtx.stroke();
+              }
+            } else {
+              for (let g = 0; g < starGlints.length; g++) {
+                const star = starGlints[g];
+                const twinkle = 0.22 + 0.48 * (0.5 + 0.5 * Math.sin(waveTime * 2.1 + star.twinkleOffset));
+                drawStarGlint(
+                  wCtx,
+                  star.rx * w + Math.sin(waveTime * 0.5 + star.twinkleOffset) * 8,
+                  star.ry * h + Math.cos(waveTime * 0.4 + star.twinkleOffset) * 6,
+                  star.size,
+                  twinkle
+                );
+              }
+            }
+
+            // LAYER 4: Reactive Prismatic Pointer Refraction Halo
+            if (pointer.active) {
+              const halo = wCtx.createRadialGradient(
+                pointer.x,
+                pointer.y,
+                6,
+                pointer.x,
+                pointer.y,
+                220
+              );
+              halo.addColorStop(0, 'rgba(255, 255, 255, 0.42)');
+              halo.addColorStop(0.38, 'rgba(56, 189, 248, 0.18)');
+              halo.addColorStop(0.72, 'rgba(99, 102, 241, 0.08)');
+              halo.addColorStop(1, 'rgba(56, 189, 248, 0)');
+              wCtx.fillStyle = halo;
+              wCtx.beginPath();
+              wCtx.arc(pointer.x, pointer.y, 220, 0, Math.PI * 2);
+              wCtx.fill();
+            }
+          }
+          requestAnimationFrame(animateWelcomeCanvas);
+        }
+        requestAnimationFrame(animateWelcomeCanvas);
+      }
+
+      /* -------------------------------------------------------------------
+       * 4. HERO 3D TILT + STICKY SCROLLYTELLING CHAPTERS
+       * ------------------------------------------------------------------- */
+      const heroTiltCard = document.getElementById('heroTiltCard');
+      if (heroTiltCard) {
+        heroTiltCard.addEventListener('pointermove', (e) => {
+          const rect = heroTiltCard.getBoundingClientRect();
+          const relX = (e.clientX - rect.left) / rect.width - 0.5;
+          const relY = (e.clientY - rect.top) / rect.height - 0.5;
+          heroTiltCard.style.transform = `perspective(1000px) rotateX(${(-relY * 7).toFixed(2)}deg) rotateY(${(relX * 7).toFixed(2)}deg)`;
+        });
+        heroTiltCard.addEventListener('pointerleave', () => {
+          heroTiltCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
+        });
+      }
+
+      const scrollySection = document.getElementById('scrollySection');
+      const prismOrb = document.getElementById('prismOrb');
+      const chapterPill = document.getElementById('chapterPill');
+      const chapterTitle = document.getElementById('chapterTitle');
+      const chapterBody = document.getElementById('chapterBody');
+      const dots = [
+        document.getElementById('dot1'),
+        document.getElementById('dot2'),
+        document.getElementById('dot3'),
+      ];
+
+      const chapters = [
+        {
+          icon: '💐',
+          gradient: 'from-sky-300 via-blue-400 to-indigo-500',
+          pill: 'Chapter 01 • Midnight Bloom',
+          title: 'A Fresh Bouquet Every Midnight',
+          body: 'Each time the clock strikes 00:00 in your local timezone, a brand-new flower photograph is sealed beneath a lucky silver scratch card—ready for you to uncover.',
+        },
+        {
+          icon: '🎧',
+          gradient: 'from-indigo-400 via-sky-500 to-teal-400',
+          pill: 'Chapter 02 • World Soundtrack',
+          title: 'Random Songs From Around the Globe',
+          body: 'Scratch the second ticket to discover a random song from across different countries including indie and underground hidden gems so you can discover the world through music.',
+        },
+        {
+          icon: '🖌️',
+          gradient: 'from-teal-300 via-sky-400 to-blue-600',
+          pill: 'Chapter 03 • Shared Keepsake Wall',
+          title: 'Drawings & Notes From Friends',
+          body: 'Share a personal invite link so friends can sign their name, sketch a doodle, or write a note saved straight onto your wall.',
+        },
+      ];
+
+      let lastChapterIdx = 0;
+      const prismOuterRing = document.getElementById('prismOuterRing');
+      const prismInnerRing = document.getElementById('prismInnerRing');
+
+      function updateScrollyChapter() {
+        if (!scrollySection || !prismOrb) return;
+        const rect = scrollySection.getBoundingClientRect();
+        const scrollable = Math.max(1, rect.height - window.innerHeight);
+        const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+
+        // Continuous scroll-linked ring scale & depth feedback
+        if (prismOuterRing) {
+          prismOuterRing.style.scale = (0.96 + progress * 0.14).toFixed(3);
+        }
+        if (prismInnerRing) {
+          prismInnerRing.style.scale = (1.04 - progress * 0.12).toFixed(3);
+        }
+
+        const idx = progress < 0.34 ? 0 : progress < 0.68 ? 1 : 2;
+        if (idx === lastChapterIdx) return;
+        lastChapterIdx = idx;
+
+        const ch = chapters[idx];
+        prismOrb.style.transform = 'scale(0.82) rotate(-12deg)';
+        setTimeout(() => {
+          prismOrb.textContent = ch.icon;
+          prismOrb.className = `liquid-morph-square w-36 h-36 sm:w-44 sm:h-44 bg-gradient-to-br ${ch.gradient} border-2 border-white/90 flex items-center justify-center text-6xl sm:text-7xl transition-all duration-500 select-none`;
+          prismOrb.style.transform = '';
+        }, 140);
+
+        if (chapterPill) chapterPill.textContent = ch.pill;
+        if (chapterTitle) chapterTitle.textContent = ch.title;
+        if (chapterBody) chapterBody.textContent = ch.body;
+
+        dots.forEach((d, i) => {
+          if (!d) return;
+          if (i === idx) {
+            d.className = 'h-2.5 w-9 rounded-full bg-sky-600 transition-all duration-300';
+          } else {
+            d.className = 'h-2.5 w-2.5 rounded-full bg-sky-300 transition-all duration-300';
+          }
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollyChapter, { passive: true });
+
+      /* -------------------------------------------------------------------
+       * 5. "DON'T TOUCH ME" EASTER EGG + "CURIOSITY KILLED THE CAT" MODAL
+       * ------------------------------------------------------------------- */
+      const dontTouchBtn = document.getElementById('dontTouchBtn');
+      const chaosLayer = document.getElementById('chaosLayer');
+      const pleaseStopContainer = document.getElementById('pleaseStopContainer');
+      const pleaseStopBtn = document.getElementById('pleaseStopBtn');
+      const iToldYouModal = document.getElementById('iToldYouModal');
+      const closeIToldYouBtn = document.getElementById('closeIToldYouBtn');
+
+      let chaosInterval = null;
+      let stopRevealTimeout = null;
+
+      function createFallbackCreatureDataUrl() {
+        const c = document.createElement('canvas');
+        c.width = 240;
+        c.height = 240;
+        const ctx = c.getContext('2d');
+        if (!ctx) return '';
+        ctx.fillStyle = '#0f172a';
+        ctx.fillRect(0, 0, 240, 240);
+        ctx.fillStyle = '#e2e8f0';
+        ctx.beginPath();
+        ctx.arc(120, 132, 68, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(62, 92);
+        ctx.lineTo(74, 34);
+        ctx.lineTo(106, 74);
+        ctx.closePath();
+        ctx.fill();
+        ctx.beginPath();
+        ctx.moveTo(178, 92);
+        ctx.lineTo(166, 34);
+        ctx.lineTo(134, 74);
+        ctx.closePath();
+        ctx.fill();
+        ctx.fillStyle = '#facc15';
+        ctx.beginPath();
+        ctx.arc(96, 124, 15, 0, Math.PI * 2);
+        ctx.arc(144, 124, 15, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#090d16';
+        ctx.beginPath();
+        ctx.arc(96, 124, 8, 0, Math.PI * 2);
+        ctx.arc(144, 124, 8, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#fb7185';
+        ctx.beginPath();
+        ctx.arc(120, 144, 6, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.font = 'bold 16px Inter, sans-serif';
+        ctx.fillStyle = '#38bdf8';
+        ctx.textAlign = 'center';
+        ctx.fillText('MEOW?!', 120, 218);
+        return c.toDataURL('image/png');
+      }
+
+      const fallbackChaosUrl = createFallbackCreatureDataUrl();
+      let resolvedChaosPhotoUrl = './dont-touch-photo.jpg';
+
+      (function probeChaosPhoto() {
+        const candidates = [
+          './dont-touch-photo.jpg',
+          './Screenshot_2026-12-06-20-40-40-016_com.instagram.android-edit.jpg',
+        ];
+        let idx = 0;
+        function tryNext() {
+          if (idx >= candidates.length) {
+            resolvedChaosPhotoUrl = fallbackChaosUrl;
+            return;
+          }
+          const testImg = new Image();
+          const url = candidates[idx++];
+          testImg.onload = () => {
+            resolvedChaosPhotoUrl = url;
+          };
+          testImg.onerror = tryNext;
+          testImg.src = url;
+        }
+        tryNext();
+      })();
+
+      function spawnChaosPhoto() {
+        if (!chaosLayer) return;
+        const img = document.createElement('img');
+        img.src = resolvedChaosPhotoUrl;
+        img.alt = '';
+        img.onerror = () => {
+          img.onerror = null;
+          img.src = fallbackChaosUrl;
+        };
+        const size = Math.floor(Math.random() * 95) + 85;
+        const x = Math.random() * Math.max(20, window.innerWidth - size);
+        const y = Math.random() * Math.max(20, window.innerHeight - size);
+        const rot = Math.floor(Math.random() * 50) - 25;
+
+        img.className = 'chaos-photo';
+        img.style.width = `${size}px`;
+        img.style.height = `${size}px`;
+        img.style.left = `${x}px`;
+        img.style.top = `${y}px`;
+        img.style.setProperty('--rot', `${rot}deg`);
+        chaosLayer.appendChild(img);
+
+        if (chaosLayer.children.length > 90) {
+          chaosLayer.removeChild(chaosLayer.firstChild);
+        }
+      }
+
+      if (dontTouchBtn) {
+        dontTouchBtn.addEventListener('click', () => {
+          if (chaosInterval) return;
+          for (let i = 0; i < 6; i++) spawnChaosPhoto();
+          chaosInterval = setInterval(spawnChaosPhoto, 220);
+
+          stopRevealTimeout = setTimeout(() => {
+            if (pleaseStopContainer) {
+              pleaseStopContainer.classList.remove('hidden');
+            }
+          }, 10000);
+        });
+      }
+
+      if (pleaseStopBtn) {
+        pleaseStopBtn.addEventListener('click', () => {
+          if (chaosInterval) {
+            clearInterval(chaosInterval);
+            chaosInterval = null;
+          }
+          if (stopRevealTimeout) {
+            clearTimeout(stopRevealTimeout);
+            stopRevealTimeout = null;
+          }
+          if (chaosLayer) chaosLayer.innerHTML = '';
+          if (pleaseStopContainer) pleaseStopContainer.classList.add('hidden');
+          if (iToldYouModal) {
+            iToldYouModal.classList.remove('hidden');
+            iToldYouModal.classList.add('flex');
+          }
+        });
+      }
+
+      if (closeIToldYouBtn && iToldYouModal) {
+        closeIToldYouBtn.addEventListener('click', () => {
+          iToldYouModal.classList.add('hidden');
+          iToldYouModal.classList.remove('flex');
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 6. SHARED CRYPTO RANDOMNESS, CLOCK & LUCKY SCRATCH TICKET ENGINE
+       * ------------------------------------------------------------------- */
+      function getSecureRandomInt(maxExclusive) {
+        if (maxExclusive <= 1) return 0;
+        if (window.crypto && typeof window.crypto.getRandomValues === 'function') {
+          const buf = new Uint32Array(1);
+          window.crypto.getRandomValues(buf);
+          return buf[0] % maxExclusive;
+        }
+        return Math.floor(Math.random() * maxExclusive);
+      }
+
+      function shuffleArray(items) {
+        const arr = items.slice();
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = getSecureRandomInt(i + 1);
+          const tmp = arr[i];
+          arr[i] = arr[j];
+          arr[j] = tmp;
+        }
+        return arr;
+      }
+
+      function getLocalDateKey() {
+        const now = new Date();
+        const y = now.getFullYear();
+        const m = String(now.getMonth() + 1).padStart(2, '0');
+        const d = String(now.getDate()).padStart(2, '0');
+        return `${y}-${m}-${d}`;
+      }
+
+      let currentGiftDateKey = getLocalDateKey();
+
+      function updateClockAndMidnightCountdown() {
+        const now = new Date();
+        const tzEl = document.getElementById('userTimezoneLabel');
+        const clockEl = document.getElementById('liveLocalClock');
+        const countdownEl = document.getElementById('midnightCountdown');
+
+        if (tzEl) {
+          try {
+            tzEl.textContent = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Local';
+          } catch (e) {
+            tzEl.textContent = 'Local';
+          }
+        }
+
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleTimeString([], {
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+          });
+        }
+
+        const midnight = new Date(now);
+        midnight.setHours(24, 0, 0, 0);
+        const diffMs = Math.max(0, midnight.getTime() - now.getTime());
+        const totalSec = Math.floor(diffMs / 1000);
+        const hrs = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+        const mins = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+        const secs = String(totalSec % 60).padStart(2, '0');
+
+        if (countdownEl) {
+          countdownEl.textContent = `${hrs}h ${mins}m ${secs}s`;
+        }
+
+        const latestDateKey = getLocalDateKey();
+        if (latestDateKey !== currentGiftDateKey) {
+          currentGiftDateKey = latestDateKey;
+          if (typeof window.initGiftPage === 'function') window.initGiftPage(true);
+          if (typeof window.initSongGiftCard === 'function') window.initSongGiftCard(true);
+        }
+      }
+
+      updateClockAndMidnightCountdown();
+      setInterval(updateClockAndMidnightCountdown, 1000);
+
+      function spawnScratchSparkle(clientX, clientY) {
+        const spark = document.createElement('div');
+        const colors = ['#f8fafc', '#cbd5e1', '#fde047', '#38bdf8'];
+        spark.style.position = 'fixed';
+        spark.style.left = `${clientX + (Math.random() * 14 - 7)}px`;
+        spark.style.top = `${clientY + (Math.random() * 14 - 7)}px`;
+        spark.style.width = '6px';
+        spark.style.height = '6px';
+        spark.style.borderRadius = '2px';
+        spark.style.background = colors[Math.floor(Math.random() * colors.length)];
+        spark.style.pointerEvents = 'none';
+        spark.style.zIndex = '85';
+        spark.style.transition = 'transform 0.45s ease-out, opacity 0.45s ease-out';
+        document.body.appendChild(spark);
+
+        requestAnimationFrame(() => {
+          spark.style.transform = `translate(${Math.random() * 36 - 18}px, ${Math.random() * 26 + 10}px) rotate(${Math.random() * 180}deg)`;
+          spark.style.opacity = '0';
+        });
+
+        setTimeout(() => spark.remove(), 460);
+      }
+
+      function drawLuckyScratchTicket(targetCanvas, cornerIcons = ['🍀', '⭐', '⭐', '🍀']) {
+        if (!targetCanvas) return;
+        const host = targetCanvas.parentElement || targetCanvas;
+        const rect = host.getBoundingClientRect();
+        const w = Math.round(rect.width || host.clientWidth || 0);
+        const h = Math.round(rect.height || host.clientHeight || 0);
+
+        if (w < 40 || h < 40) return;
+
+        targetCanvas.width = w;
+        targetCanvas.height = h;
+        targetCanvas.style.opacity = '1';
+        targetCanvas.style.pointerEvents = 'auto';
+        targetCanvas.style.touchAction = 'none';
+
+        const ctx = targetCanvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.globalCompositeOperation = 'source-over';
+
+        const foilGrad = ctx.createLinearGradient(0, 0, w, h);
+        foilGrad.addColorStop(0, '#cbd5e1');
+        foilGrad.addColorStop(0.28, '#f1f5f9');
+        foilGrad.addColorStop(0.55, '#94a3b8');
+        foilGrad.addColorStop(0.82, '#e2e8f0');
+        foilGrad.addColorStop(1, '#94a3b8');
+        ctx.fillStyle = foilGrad;
+        ctx.fillRect(0, 0, w, h);
+
+        for (let i = 0; i < 900; i++) {
+          ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(71,85,105,0.12)';
+          ctx.fillRect(Math.random() * w, Math.random() * h, 2, 2);
+        }
+
+        ctx.save();
+        ctx.strokeStyle = 'rgba(30, 58, 138, 0.45)';
+        ctx.lineWidth = 3;
+        ctx.setLineDash([8, 6]);
+        ctx.strokeRect(14, 14, w - 28, h - 28);
+        ctx.restore();
+
+        ctx.font = '22px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText(cornerIcons[0] || '🍀', 34, 34);
+        ctx.fillText(cornerIcons[1] || '⭐', w - 34, 34);
+        ctx.fillText(cornerIcons[2] || '⭐', 34, h - 34);
+        ctx.fillText(cornerIcons[3] || '🍀', w - 34, h - 34);
+
+        const pillW = Math.min(220, w * 0.64);
+        const pillH = 54;
+        const px = (w - pillW) / 2;
+        const py = (h - pillH) / 2;
+
+        ctx.save();
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.shadowColor = 'rgba(15, 23, 42, 0.18)';
+        ctx.shadowBlur = 14;
+        ctx.beginPath();
+        if (typeof ctx.roundRect === 'function') {
+          ctx.roundRect(px, py, pillW, pillH, 999);
+        } else {
+          ctx.rect(px, py, pillW, pillH);
+        }
+        ctx.fill();
+
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#0284c7';
+        ctx.stroke();
+
+        ctx.shadowBlur = 0;
+        ctx.fillStyle = '#0f172a';
+        ctx.font = '800 17px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('SCRATCH ME', w / 2, h / 2 + 1);
+        ctx.restore();
+      }
+
+      function bindScratchCardInteractions(targetCanvas, onProgress, onComplete) {
+        if (!targetCanvas) return;
+        targetCanvas.style.touchAction = 'none';
+
+        let isScratching = false;
+        let lastPoint = null;
+        let strokeCounter = 0;
+
+        function getLocalCoords(clientX, clientY) {
+          const rect = targetCanvas.getBoundingClientRect();
+          const safeW = rect.width || targetCanvas.clientWidth || targetCanvas.width || 1;
+          const safeH = rect.height || targetCanvas.clientHeight || targetCanvas.height || 1;
+          return {
+            x: ((clientX - rect.left) / safeW) * targetCanvas.width,
+            y: ((clientY - rect.top) / safeH) * targetCanvas.height,
+          };
+        }
+
+        function computeScratchedPercent() {
+          const ctx = targetCanvas.getContext('2d');
+          if (!ctx || !targetCanvas.width || !targetCanvas.height) return 0;
+          const pixels = ctx.getImageData(0, 0, targetCanvas.width, targetCanvas.height).data;
+          let transparentCount = 0;
+          let sampled = 0;
+          for (let i = 3; i < pixels.length; i += 32) {
+            sampled++;
+            if (pixels[i] < 128) transparentCount++;
+          }
+          return sampled > 0 ? Math.min(100, Math.round((transparentCount / sampled) * 100)) : 0;
+        }
+
+        function scratchTo(clientX, clientY) {
+          const ctx = targetCanvas.getContext('2d');
+          if (!ctx) return;
+
+          const pt = getLocalCoords(clientX, clientY);
+          const brushRadius = Math.max(26, Math.round(targetCanvas.width * 0.085));
+
+          ctx.save();
+          ctx.globalCompositeOperation = 'destination-out';
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          ctx.lineWidth = brushRadius * 2;
+
+          ctx.beginPath();
+          if (lastPoint) {
+            ctx.moveTo(lastPoint.x, lastPoint.y);
+            ctx.lineTo(pt.x, pt.y);
+          } else {
+            ctx.arc(pt.x, pt.y, brushRadius, 0, Math.PI * 2);
+          }
+          ctx.stroke();
+          ctx.restore();
+
+          lastPoint = pt;
+          spawnScratchSparkle(clientX, clientY);
+
+          strokeCounter++;
+          if (strokeCounter % 3 === 0) {
+            const pct = computeScratchedPercent();
+            if (typeof onProgress === 'function') onProgress(pct);
+            if (pct >= 46 && typeof onComplete === 'function') {
+              onComplete();
+            }
+          }
+        }
+
+        targetCanvas.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          isScratching = true;
+          lastPoint = null;
+          if (typeof targetCanvas.setPointerCapture === 'function') {
+            try {
+              targetCanvas.setPointerCapture(e.pointerId);
+            } catch (err) {
+              // Ignore
+            }
+          }
+          scratchTo(e.clientX, e.clientY);
+        });
+
+        targetCanvas.addEventListener('pointermove', (e) => {
+          if (!isScratching) return;
+          e.preventDefault();
+          scratchTo(e.clientX, e.clientY);
+        });
+
+        function endScratch(e) {
+          if (!isScratching) return;
+          isScratching = false;
+          lastPoint = null;
+          if (e && typeof targetCanvas.releasePointerCapture === 'function') {
+            try {
+              targetCanvas.releasePointerCapture(e.pointerId);
+            } catch (err) {
+              // Ignore
+            }
+          }
+          const pct = computeScratchedPercent();
+          if (typeof onProgress === 'function') onProgress(pct);
+          if (pct >= 46 && typeof onComplete === 'function') {
+            onComplete();
+          }
+        }
+
+        targetCanvas.addEventListener('pointerup', endScratch);
+        targetCanvas.addEventListener('pointercancel', endScratch);
+      }
+
+      function launchConfetti() {
+        const colors = ['#38bdf8', '#818cf8', '#2dd4bf', '#fde047', '#f472b6'];
+        for (let i = 0; i < 36; i++) {
+          const piece = document.createElement('div');
+          piece.className = 'confetti-piece';
+          piece.style.left = `${Math.random() * 100}vw`;
+          piece.style.background = colors[i % colors.length];
+          piece.style.setProperty('--dx', `${Math.random() * 180 - 90}px`);
+          piece.style.animationDelay = `${Math.random() * 0.35}s`;
+          document.body.appendChild(piece);
+          setTimeout(() => piece.remove(), 3000);
+        }
+      }
+
+      /* -------------------------------------------------------------------
+       * 7. SCRATCH CARD 1: PEXELS FLOWERS (CRYPTOGRAPHIC NON-REPEATING DECK)
+       * ------------------------------------------------------------------- */
+      const GIFT_STORAGE_KEY = 'daily_flower_gift_state_v8';
+      const GIFT_SHUFFLE_DECK_KEY = 'daily_flower_shuffle_deck_v3';
+      const PEXELS_SEARCH_FLOWERS_URL = 'https://www.pexels.com/search/flowers/';
+
+      const flowerImage = document.getElementById('flowerImage');
+      const scratchCanvas = document.getElementById('scratchCanvas');
+      const flowerTicketFrame = document.getElementById('flowerTicketFrame');
+      const scratchProgressBadge = document.getElementById('scratchProgressBadge');
+      const giftInstructionText = document.getElementById('giftInstructionText');
+      const searchNewFlowerBtn = document.getElementById('searchNewFlowerBtn');
+      const rewrapFlowerBtn = document.getElementById('rewrapFlowerBtn');
+
+      let isFlowerUnwrapped = false;
+
+      const PEXELS_FLOWER_IDS = [
+        36729, 36753, 39517, 46216, 53141, 54323, 56866, 60597, 65894, 67857,
+        69776, 70330, 87452, 132474, 158028, 250591, 414660, 459335, 736230,
+        757889, 850359, 863963, 931154, 931162, 931168, 931176, 931177, 1022923,
+        1083822, 1128797, 1166869, 1179863, 1366630, 1407305, 1408221, 1447367,
+        1458318, 1477166, 1484657, 1624076, 1697912, 1883385, 2072165, 2111192,
+        2253844, 2300713, 2635382, 2879824, 4331696, 8984912, 8994099, 11203425,
+        12385333, 15169351, 15290973, 16000637, 16066427, 17499415, 19102751,
+        20570561, 20621069, 28611397, 30592804, 31727782, 31917161, 32659605,
+        33954994, 36098291, 36317342, 36478208, 36478221, 38511500, 38839765,
+        40272332,
+      ];
+
+      function buildPexelsPhotoUrl(photoId) {
+        return `https://images.pexels.com/photos/${photoId}/pexels-photo-${photoId}.jpeg?auto=compress&cs=tinysrgb&w=900`;
+      }
+
+      const dynamicPexelsFlowerPool = PEXELS_FLOWER_IDS.map(buildPexelsPhotoUrl);
+      const pexelsPagesFetched = new Set();
+
+      function createFlowerFallbackSvgDataUrl() {
+        const c = document.createElement('canvas');
+        c.width = 600;
+        c.height = 600;
+        const ctx = c.getContext('2d');
+        if (!ctx) return '';
+        const g = ctx.createLinearGradient(0, 0, 600, 600);
+        g.addColorStop(0, '#e0f2fe');
+        g.addColorStop(1, '#dbeafe');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, 600, 600);
+        ctx.font = '140px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('💐', 300, 300);
+        return c.toDataURL('image/png');
+      }
+
+      async function syncMoreFlowersFromPexelsSearch() {
+        const pageNum = getSecureRandomInt(20) + 1;
+        if (pexelsPagesFetched.has(pageNum)) return;
+        pexelsPagesFetched.add(pageNum);
+
+        const targetUrl =
+          pageNum === 1
+            ? PEXELS_SEARCH_FLOWERS_URL
+            : `${PEXELS_SEARCH_FLOWERS_URL}?page=${pageNum}`;
+
+        const proxies = [
+          `https://api.allorigins.win/raw?url=${encodeURIComponent(targetUrl)}`,
+          `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`,
+        ];
+
+        for (let p = 0; p < proxies.length; p++) {
+          try {
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 4500);
+            const res = await fetch(proxies[p], { signal: controller.signal });
+            clearTimeout(timer);
+
+            if (res.ok) {
+              const html = await res.text();
+              const regex = new RegExp(
+                'https://images\\.pexels\\.com/photos/(\\d+)/pexels-photo-\\1\\.jpeg',
+                'g'
+              );
+              const existingSet = new Set(dynamicPexelsFlowerPool);
+              const newlyFound = [];
+              let match = regex.exec(html);
+              while (match !== null) {
+                const cleanUrl = buildPexelsPhotoUrl(match[1]);
+                if (!existingSet.has(cleanUrl)) {
+                  existingSet.add(cleanUrl);
+                  dynamicPexelsFlowerPool.push(cleanUrl);
+                  newlyFound.push(cleanUrl);
+                }
+                match = regex.exec(html);
+              }
+              if (newlyFound.length > 0) {
+                try {
+                  const deck = JSON.parse(localStorage.getItem(GIFT_SHUFFLE_DECK_KEY) || '[]');
+                  if (Array.isArray(deck) && deck.length > 0) {
+                    const merged = shuffleArray(deck.concat(newlyFound));
+                    localStorage.setItem(GIFT_SHUFFLE_DECK_KEY, JSON.stringify(merged));
+                  }
+                } catch (e) {
+                  // Ignore
+                }
+                break;
+              }
+            }
+          } catch (e) {
+            // Try next proxy
+          }
+        }
+      }
+
+      function loadFlowerGiftState() {
+        try {
+          return JSON.parse(localStorage.getItem(GIFT_STORAGE_KEY) || 'null');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveFlowerGiftState(state) {
+        try {
+          localStorage.setItem(GIFT_STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function pickNonRepeatingFlowerUrl(excludeUrl = '') {
+        syncMoreFlowersFromPexelsSearch();
+
+        let deck = [];
+        try {
+          deck = JSON.parse(localStorage.getItem(GIFT_SHUFFLE_DECK_KEY) || '[]');
+          if (!Array.isArray(deck)) deck = [];
+        } catch (e) {
+          deck = [];
+        }
+
+        const validSet = new Set(dynamicPexelsFlowerPool);
+        deck = deck.filter((u) => validSet.has(u));
+
+        if (deck.length === 0) {
+          deck = shuffleArray(dynamicPexelsFlowerPool);
+        }
+
+        if (deck.length > 1 && deck[deck.length - 1] === excludeUrl) {
+          const swapIdx = getSecureRandomInt(deck.length - 1);
+          const tmp = deck[deck.length - 1];
+          deck[deck.length - 1] = deck[swapIdx];
+          deck[swapIdx] = tmp;
+        }
+
+        const chosen =
+          deck.pop() || dynamicPexelsFlowerPool[getSecureRandomInt(dynamicPexelsFlowerPool.length)];
+        try {
+          localStorage.setItem(GIFT_SHUFFLE_DECK_KEY, JSON.stringify(deck));
+        } catch (e) {
+          // Ignore
+        }
+        return chosen;
+      }
+
+      function loadFlowerPhotoWithRetry(excludeUrl = '', attemptsLeft = 5) {
+        return new Promise((resolve) => {
+          function tryNext(lastFailedUrl, remaining) {
+            if (remaining <= 0) {
+              resolve(createFlowerFallbackSvgDataUrl());
+              return;
+            }
+            const candidateUrl = pickNonRepeatingFlowerUrl(lastFailedUrl);
+            const probe = new Image();
+            probe.onload = () => resolve(candidateUrl);
+            probe.onerror = () => tryNext(candidateUrl, remaining - 1);
+            probe.src = candidateUrl;
+          }
+          tryNext(excludeUrl, attemptsLeft);
+        });
+      }
+
+      function completeFlowerUnwrap() {
+        if (isFlowerUnwrapped) return;
+        isFlowerUnwrapped = true;
+        if (scratchCanvas) {
+          scratchCanvas.style.opacity = '0';
+          scratchCanvas.style.pointerEvents = 'none';
+        }
+        if (scratchProgressBadge) {
+          scratchProgressBadge.textContent = 'Unwrapped 🌸 Today’s Flowers';
+        }
+        if (giftInstructionText) {
+          giftInstructionText.textContent =
+            "Today's bouquet is unlocked! Come back tomorrow at midnight for a new one.";
+        }
+        const state = loadFlowerGiftState() || {
+          date: currentGiftDateKey || getLocalDateKey(),
+          url: flowerImage ? flowerImage.src : '',
+        };
+        state.unwrapped = true;
+        saveFlowerGiftState(state);
+        launchConfetti();
+      }
+
+      window.initGiftPage = async function initGiftPage(forceReset = false) {
+        const todayKey = getLocalDateKey();
+        currentGiftDateKey = todayKey;
+        let state = loadFlowerGiftState();
+
+        const needsFresh = forceReset || !state || state.date !== todayKey || !state.url;
+        isFlowerUnwrapped = !needsFresh && Boolean(state && state.unwrapped);
+
+        if (isFlowerUnwrapped) {
+          if (scratchCanvas) {
+            scratchCanvas.style.opacity = '0';
+            scratchCanvas.style.pointerEvents = 'none';
+          }
+          if (scratchProgressBadge) {
+            scratchProgressBadge.textContent = 'Unwrapped 🌸 Today’s Flowers';
+          }
+          if (giftInstructionText) {
+            giftInstructionText.textContent =
+              "Today's bouquet is unlocked! Come back tomorrow at midnight for a new one.";
+          }
+        } else {
+          if (scratchProgressBadge) {
+            scratchProgressBadge.textContent = 'Wrapped • 0% scratched';
+          }
+          if (giftInstructionText) {
+            giftInstructionText.textContent =
+              'Scratch the lucky silver foil with your finger or mouse to reveal today’s flowers!';
+          }
+          drawLuckyScratchTicket(scratchCanvas, ['🍀', '⭐', '⭐', '🍀']);
+        }
+
+        if (needsFresh) {
+          const freshUrl = await loadFlowerPhotoWithRetry(state ? state.url : '');
+          state = {
+            date: todayKey,
+            url: freshUrl,
+            unwrapped: false,
+          };
+          saveFlowerGiftState(state);
+        }
+
+        if (flowerImage && state && state.url) {
+          flowerImage.onerror = async () => {
+            flowerImage.onerror = null;
+            const backupUrl = await loadFlowerPhotoWithRetry(state.url);
+            flowerImage.src = backupUrl;
+            state.url = backupUrl;
+            saveFlowerGiftState(state);
+          };
+          flowerImage.src = state.url;
+        }
+      };
+
+      if (typeof ResizeObserver !== 'undefined' && flowerTicketFrame) {
+        const flowerObserver = new ResizeObserver(() => {
+          if (!isFlowerUnwrapped && scratchCanvas && scratchCanvas.width < 40) {
+            drawLuckyScratchTicket(scratchCanvas, ['🍀', '⭐', '⭐', '🍀']);
+          }
+        });
+        flowerObserver.observe(flowerTicketFrame);
+      }
+
+      bindScratchCardInteractions(
+        scratchCanvas,
+        (pct) => {
+          if (!isFlowerUnwrapped && scratchProgressBadge) {
+            scratchProgressBadge.textContent = `Wrapped • ${pct}% scratched`;
+          }
+        },
+        completeFlowerUnwrap
+      );
+
+      if (searchNewFlowerBtn) {
+        searchNewFlowerBtn.addEventListener('click', async () => {
+          searchNewFlowerBtn.disabled = true;
+          const originalLabel = searchNewFlowerBtn.textContent;
+          searchNewFlowerBtn.textContent = '🌸 Picking...';
+
+          try {
+            const current = loadFlowerGiftState();
+            const nextUrl = await loadFlowerPhotoWithRetry(current ? current.url : '');
+            const nextState = {
+              date: currentGiftDateKey || getLocalDateKey(),
+              url: nextUrl,
+              unwrapped: isFlowerUnwrapped,
+            };
+            saveFlowerGiftState(nextState);
+            if (flowerImage) {
+              flowerImage.src = nextUrl;
+            }
+          } finally {
+            searchNewFlowerBtn.disabled = false;
+            searchNewFlowerBtn.textContent = originalLabel;
+          }
+        });
+      }
+
+      if (rewrapFlowerBtn) {
+        rewrapFlowerBtn.addEventListener('click', () => {
+          isFlowerUnwrapped = false;
+          const state = loadFlowerGiftState() || {
+            date: currentGiftDateKey || getLocalDateKey(),
+            url: flowerImage ? flowerImage.src : '',
+          };
+          state.unwrapped = false;
+          saveFlowerGiftState(state);
+
+          if (scratchProgressBadge) {
+            scratchProgressBadge.textContent = 'Wrapped • 0% scratched';
+          }
+          if (giftInstructionText) {
+            giftInstructionText.textContent =
+              'Scratch the lucky silver foil with your finger or mouse to reveal today’s flowers!';
+          }
+          drawLuckyScratchTicket(scratchCanvas, ['🍀', '⭐', '⭐', '🍀']);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 8. SCRATCH CARD 2: WORLDWIDE RANDOM SONG ENGINE
+       *    (INCLUDES INDIE, UNDERGROUND & HIDDEN GEMS — NEVER REPEATS)
+       * ------------------------------------------------------------------- */
+      const SONG_GIFT_STORAGE_KEY = 'daily_song_gift_state_v7';
+      const SONG_NEVER_REPEAT_KEY = 'daily_song_never_repeat_seen_v4';
+
+      const songScratchCanvas = document.getElementById('songScratchCanvas');
+      const songTicketFrame = document.getElementById('songTicketFrame');
+      const songScratchProgressBadge = document.getElementById('songScratchProgressBadge');
+      const songInstructionText = document.getElementById('songInstructionText');
+      const songCoverImg = document.getElementById('songCoverImg');
+      const songTitleDisplay = document.getElementById('songTitleDisplay');
+      const songArtistDisplay = document.getElementById('songArtistDisplay');
+      const openSpotifySongBtn = document.getElementById('openSpotifySongBtn');
+      const openYoutubeSongBtn = document.getElementById('openYoutubeSongBtn');
+      const newRandomSongBtn = document.getElementById('newRandomSongBtn');
+      const rewrapSongBtn = document.getElementById('rewrapSongBtn');
+
+      let isSongUnwrapped = false;
+
+      const WORLD_STOREFRONTS = [
+        { code: 'AF', label: 'Afghanistan' },
+        { code: 'AL', label: 'Albania' },
+        { code: 'DZ', label: 'Algeria' },
+        { code: 'AO', label: 'Angola' },
+        { code: 'AI', label: 'Anguilla' },
+        { code: 'AG', label: 'Antigua & Barbuda' },
+        { code: 'AR', label: 'Argentina' },
+        { code: 'AM', label: 'Armenia' },
+        { code: 'AU', label: 'Australia' },
+        { code: 'AT', label: 'Austria' },
+        { code: 'AZ', label: 'Azerbaijan' },
+        { code: 'BS', label: 'Bahamas' },
+        { code: 'BH', label: 'Bahrain' },
+        { code: 'BD', label: 'Bangladesh' },
+        { code: 'BB', label: 'Barbados' },
+        { code: 'BY', label: 'Belarus' },
+        { code: 'BE', label: 'Belgium' },
+        { code: 'BZ', label: 'Belize' },
+        { code: 'BJ', label: 'Benin' },
+        { code: 'BM', label: 'Bermuda' },
+        { code: 'BT', label: 'Bhutan' },
+        { code: 'BO', label: 'Bolivia' },
+        { code: 'BA', label: 'Bosnia & Herzegovina' },
+        { code: 'BW', label: 'Botswana' },
+        { code: 'BR', label: 'Brazil' },
+        { code: 'VG', label: 'British Virgin Islands' },
+        { code: 'BN', label: 'Brunei' },
+        { code: 'BG', label: 'Bulgaria' },
+        { code: 'BF', label: 'Burkina Faso' },
+        { code: 'KH', label: 'Cambodia' },
+        { code: 'CM', label: 'Cameroon' },
+        { code: 'CA', label: 'Canada' },
+        { code: 'CV', label: 'Cape Verde' },
+        { code: 'KY', label: 'Cayman Islands' },
+        { code: 'TD', label: 'Chad' },
+        { code: 'CL', label: 'Chile' },
+        { code: 'CN', label: 'China' },
+        { code: 'CO', label: 'Colombia' },
+        { code: 'CG', label: 'Congo - Brazzaville' },
+        { code: 'CD', label: 'Congo - Kinshasa' },
+        { code: 'CR', label: 'Costa Rica' },
+        { code: 'CI', label: "Côte d'Ivoire" },
+        { code: 'HR', label: 'Croatia' },
+        { code: 'CY', label: 'Cyprus' },
+        { code: 'CZ', label: 'Czechia' },
+        { code: 'DK', label: 'Denmark' },
+        { code: 'DM', label: 'Dominica' },
+        { code: 'DO', label: 'Dominican Republic' },
+        { code: 'EC', label: 'Ecuador' },
+        { code: 'EG', label: 'Egypt' },
+        { code: 'SV', label: 'El Salvador' },
+        { code: 'EE', label: 'Estonia' },
+        { code: 'SZ', label: 'Eswatini' },
+        { code: 'FJ', label: 'Fiji' },
+        { code: 'FI', label: 'Finland' },
+        { code: 'FR', label: 'France' },
+        { code: 'GA', label: 'Gabon' },
+        { code: 'GM', label: 'Gambia' },
+        { code: 'GE', label: 'Georgia' },
+        { code: 'DE', label: 'Germany' },
+        { code: 'GH', label: 'Ghana' },
+        { code: 'GR', label: 'Greece' },
+        { code: 'GD', label: 'Grenada' },
+        { code: 'GT', label: 'Guatemala' },
+        { code: 'GN', label: 'Guinea' },
+        { code: 'GW', label: 'Guinea-Bissau' },
+        { code: 'GY', label: 'Guyana' },
+        { code: 'HN', label: 'Honduras' },
+        { code: 'HK', label: 'Hong Kong' },
+        { code: 'HU', label: 'Hungary' },
+        { code: 'IS', label: 'Iceland' },
+        { code: 'IN', label: 'India' },
+        { code: 'ID', label: 'Indonesia' },
+        { code: 'IQ', label: 'Iraq' },
+        { code: 'IE', label: 'Ireland' },
+        { code: 'IL', label: 'Israel' },
+        { code: 'IT', label: 'Italy' },
+        { code: 'JM', label: 'Jamaica' },
+        { code: 'JP', label: 'Japan' },
+        { code: 'JO', label: 'Jordan' },
+        { code: 'KZ', label: 'Kazakhstan' },
+        { code: 'KE', label: 'Kenya' },
+        { code: 'KR', label: 'South Korea' },
+        { code: 'KW', label: 'Kuwait' },
+        { code: 'KG', label: 'Kyrgyzstan' },
+        { code: 'LA', label: 'Laos' },
+        { code: 'LV', label: 'Latvia' },
+        { code: 'LB', label: 'Lebanon' },
+        { code: 'LR', label: 'Liberia' },
+        { code: 'LY', label: 'Libya' },
+        { code: 'LT', label: 'Lithuania' },
+        { code: 'LU', label: 'Luxembourg' },
+        { code: 'MO', label: 'Macao' },
+        { code: 'MG', label: 'Madagascar' },
+        { code: 'MW', label: 'Malawi' },
+        { code: 'MY', label: 'Malaysia' },
+        { code: 'MV', label: 'Maldives' },
+        { code: 'ML', label: 'Mali' },
+        { code: 'MT', label: 'Malta' },
+        { code: 'MR', label: 'Mauritania' },
+        { code: 'MU', label: 'Mauritius' },
+        { code: 'MX', label: 'Mexico' },
+        { code: 'FM', label: 'Micronesia' },
+        { code: 'MD', label: 'Moldova' },
+        { code: 'MN', label: 'Mongolia' },
+        { code: 'ME', label: 'Montenegro' },
+        { code: 'MS', label: 'Montserrat' },
+        { code: 'MA', label: 'Morocco' },
+        { code: 'MZ', label: 'Mozambique' },
+        { code: 'MM', label: 'Myanmar' },
+        { code: 'NA', label: 'Namibia' },
+        { code: 'NP', label: 'Nepal' },
+        { code: 'NL', label: 'Netherlands' },
+        { code: 'NZ', label: 'New Zealand' },
+        { code: 'NI', label: 'Nicaragua' },
+        { code: 'NE', label: 'Niger' },
+        { code: 'NG', label: 'Nigeria' },
+        { code: 'MK', label: 'North Macedonia' },
+        { code: 'NO', label: 'Norway' },
+        { code: 'OM', label: 'Oman' },
+        { code: 'PK', label: 'Pakistan' },
+        { code: 'PW', label: 'Palau' },
+        { code: 'PA', label: 'Panama' },
+        { code: 'PG', label: 'Papua New Guinea' },
+        { code: 'PY', label: 'Paraguay' },
+        { code: 'PE', label: 'Peru' },
+        { code: 'PH', label: 'Philippines' },
+        { code: 'PL', label: 'Poland' },
+        { code: 'PT', label: 'Portugal' },
+        { code: 'QA', label: 'Qatar' },
+        { code: 'RO', label: 'Romania' },
+        { code: 'RU', label: 'Russia' },
+        { code: 'RW', label: 'Rwanda' },
+        { code: 'KN', label: 'St. Kitts & Nevis' },
+        { code: 'LC', label: 'St. Lucia' },
+        { code: 'VC', label: 'St. Vincent & Grenadines' },
+        { code: 'WS', label: 'Samoa' },
+        { code: 'ST', label: 'São Tomé & Príncipe' },
+        { code: 'SA', label: 'Saudi Arabia' },
+        { code: 'SN', label: 'Senegal' },
+        { code: 'RS', label: 'Serbia' },
+        { code: 'SC', label: 'Seychelles' },
+        { code: 'SL', label: 'Sierra Leone' },
+        { code: 'SG', label: 'Singapore' },
+        { code: 'SK', label: 'Slovakia' },
+        { code: 'SI', label: 'Slovenia' },
+        { code: 'SB', label: 'Solomon Islands' },
+        { code: 'ZA', label: 'South Africa' },
+        { code: 'ES', label: 'Spain' },
+        { code: 'LK', label: 'Sri Lanka' },
+        { code: 'SR', label: 'Suriname' },
+        { code: 'SE', label: 'Sweden' },
+        { code: 'CH', label: 'Switzerland' },
+        { code: 'TW', label: 'Taiwan' },
+        { code: 'TJ', label: 'Tajikistan' },
+        { code: 'TZ', label: 'Tanzania' },
+        { code: 'TH', label: 'Thailand' },
+        { code: 'TO', label: 'Tonga' },
+        { code: 'TT', label: 'Trinidad & Tobago' },
+        { code: 'TN', label: 'Tunisia' },
+        { code: 'TR', label: 'Turkey' },
+        { code: 'TM', label: 'Turkmenistan' },
+        { code: 'TC', label: 'Turks & Caicos' },
+        { code: 'UG', label: 'Uganda' },
+        { code: 'UA', label: 'Ukraine' },
+        { code: 'AE', label: 'United Arab Emirates' },
+        { code: 'GB', label: 'United Kingdom' },
+        { code: 'US', label: 'United States' },
+        { code: 'UY', label: 'Uruguay' },
+        { code: 'UZ', label: 'Uzbekistan' },
+        { code: 'VU', label: 'Vanuatu' },
+        { code: 'VE', label: 'Venezuela' },
+        { code: 'VN', label: 'Vietnam' },
+        { code: 'YE', label: 'Yemen' },
+        { code: 'ZM', label: 'Zambia' },
+        { code: 'ZW', label: 'Zimbabwe' },
+      ];
+
+      const INDIE_DISCOVERY_QUERIES = [
+        'bedroom pop',
+        'indie folk',
+        'city pop',
+        'shoegaze',
+        'dream pop',
+        'bossa nova',
+        'post-punk',
+        'lo-fi indie',
+        'alt-pop',
+        'afro soul',
+        'jazz fusion',
+        'acoustic session',
+        'nordic indie',
+        'synthwave',
+        'chillwave',
+        'underground',
+        'darkwave',
+        'neo-soul',
+        'math rock',
+        'chamber pop',
+        'folkloric',
+        'highlife',
+        'gnawa',
+        'cumbia psicodelica',
+        'mpb',
+        'anatolian rock',
+        'balkan',
+        'amapiano',
+        'midnight',
+        'velvet',
+        'solitude',
+        'wanderlust',
+        'nostalgia',
+        'echoes',
+        'horizon',
+        'rain',
+      ];
+
+      const CURATED_HIDDEN_GEM_SONGS = [
+        { title: 'Show Me How', artist: 'Men I Trust', origin: 'Canada • Dream Pop', ytId: 'OZRYzH0Q0pU' },
+        { title: 'Yume Utsutsu', artist: 'Lamp', origin: 'Japan • Shibuya-kei', ytId: '9D4QIfeyxqE' },
+        { title: 'Sudno', artist: 'Molchat Doma', origin: 'Belarus • Post-Punk', ytId: 'HR5zpFs7YpY' },
+        { title: 'Asleep Among Endives', artist: 'Ichiko Aoba', origin: 'Japan • Chamber Folk', ytId: null },
+        { title: 'Locket', artist: 'Crumb', origin: 'USA • Psychedelic Indie', ytId: 'BqnG_Ei35JE' },
+        { title: 'Homage', artist: 'Mild High Club', origin: 'USA • Psychedelic Pop', ytId: 'oRdxUFDoQe0' },
+        { title: 'Agitations Tropicales', artist: "L'Impératrice", origin: 'France • Nu-Disco', ytId: null },
+        { title: 'Abusey Junction', artist: 'Kokoroko', origin: 'UK / Nigeria • Afrobeat Jazz', ytId: 'tSv04ylc6To' },
+        { title: 'Disfruto', artist: 'Carla Morrison', origin: 'Mexico • Indie Pop', ytId: '9G4nL7s2W3E' },
+        { title: 'Lover Is a Day', artist: 'Cuco', origin: 'USA • Bedroom Pop', ytId: '9wiEM0s4aCQ' },
+        { title: 'Wiingy', artist: 'Hyukoh', origin: 'South Korea • Indie Rock', ytId: 'hr4GaRPX6cM' },
+        { title: 'Lover Boy', artist: 'Phum Viphurit', origin: 'Thailand • Indie Soul', ytId: '8HnLRrQ3RS4' },
+        { title: 'Tieduprightnow', artist: 'Parcels', origin: 'Australia • Indie Funk', ytId: '_2qsU8FGU_E' },
+        { title: 'Texas Sun', artist: 'Khruangbin & Leon Bridges', origin: 'USA • Desert Soul', ytId: 'zSWNWWRE93o' },
+        { title: 'Everytime', artist: 'Boy Pablo', origin: 'Norway • Indie Pop', ytId: 'LytgL2g2-1w' },
+        { title: 'Kingston', artist: 'Faye Webster', origin: 'USA • Alt-Country Indie', ytId: null },
+        { title: 'Archie, Marry Me', artist: 'Alvvays', origin: 'Canada • Jangle Pop', ytId: 'ZAn3JdtSnrY' },
+        { title: 'Apocalypse', artist: 'Cigarettes After Sex', origin: 'USA • Ambient Pop', ytId: 'sElE_BfQ67s' },
+        { title: 'Chamber of Reflection', artist: 'Mac DeMarco', origin: 'Canada • Slacker Rock', ytId: 'pQsF3pzOc54' },
+        { title: 'Plastic Love', artist: 'Mariya Takeuchi', origin: 'Japan • City Pop', ytId: 'T_lC2O1oIew' },
+        { title: 'Rawnald Gregory Erickson the Second', artist: 'STRFKR', origin: 'USA • Indie Electronic', ytId: '5Z8oYH_bHN4' },
+        { title: 'Veridis Quo', artist: 'Daft Punk', origin: 'France • Electronic Deep Cut', ytId: 'TCd6PfxOy0Y' },
+        { title: 'Flori de Mai', artist: 'Golan', origin: 'Romania • Melodic Electronic', ytId: 'V9g0fA_3-8I' },
+        { title: 'Dă-i Foale', artist: 'Subcarpați', origin: 'Romania • Underground Folklore', ytId: 'w5R5fJ5V_6w' },
+        { title: 'Space Song', artist: 'Beach House', origin: 'USA • Dream Pop', ytId: 'RBtlPT23PTM' },
+        { title: 'Nothing’s Gonna Hurt You Baby', artist: 'Cigarettes After Sex', origin: 'USA • Slowcore', ytId: 'R2LQdh42neg' },
+        { title: 'K.', artist: 'Cigarettes After Sex', origin: 'USA • Indie', ytId: 'L4sbAACg82Y' },
+        { title: 'Agape', artist: 'Nicholas Britell', origin: 'USA • Modern Classical', ytId: null },
+        { title: 'Experience', artist: 'Ludovico Einaudi', origin: 'Italy • Neoclassical', ytId: '_VONMkGY2xs' },
+        { title: 'Cornfield Chase', artist: 'Hans Zimmer', origin: 'Germany • Ambient Score', ytId: '1Vko01D77Vs' },
+        { title: 'Nuvole Bianche', artist: 'Ludovico Einaudi', origin: 'Italy • Piano', ytId: 'kcihcYEOeic' },
+        { title: 'Midnight Pretenders', artist: 'Tomoko Aran', origin: 'Japan • 80s City Pop', ytId: null },
+        { title: 'Stay With Me', artist: 'Miki Matsubara', origin: 'Japan • City Pop', ytId: 'moR4uw-NWLY' },
+        { title: 'Amor Completo', artist: 'Mon Laferte', origin: 'Chile • Alt-Bolero', ytId: null },
+        { title: 'Ojos Color Sol', artist: 'Calle 13 & Silvio Rodríguez', origin: 'Puerto Rico / Cuba • Trova', ytId: null },
+        { title: 'Habibi', artist: 'Tamino', origin: 'Belgium / Egypt • Indie Art Rock', ytId: null },
+        { title: 'In the Waiting Line', artist: 'Zero 7', origin: 'UK • Downtempo', ytId: '5tZlu4wP4pw' },
+        { title: 'Teardrop', artist: 'Massive Attack', origin: 'UK • Trip-Hop', ytId: 'u7K72X4eo_s' },
+        { title: 'Roads', artist: 'Portishead', origin: 'UK • Trip-Hop', ytId: 'Vg1jyL3cr60' },
+        { title: 'Shinunoga E-Wa', artist: 'Fujii Kaze', origin: 'Japan • J-Soul', ytId: 'dawrQnvwMTY' },
+      ];
+
+      function getSeenSongKeys() {
+        try {
+          const raw = localStorage.getItem(SONG_NEVER_REPEAT_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function normalizeSongFingerprint(song) {
+        const title = (song?.title || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const artist = (song?.artist || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+        return `${title}::${artist}`;
+      }
+
+      function markSongAsSeenForever(song) {
+        if (!song) return;
+        const key = normalizeSongFingerprint(song);
+        if (!key || key === '::') return;
+        const seen = getSeenSongKeys();
+        if (!seen.includes(key)) {
+          seen.push(key);
+          try {
+            localStorage.setItem(SONG_NEVER_REPEAT_KEY, JSON.stringify(seen));
+          } catch (e) {
+            // Ignore
+          }
+        }
+      }
+
+      function isSongAlreadySeen(song) {
+        const key = normalizeSongFingerprint(song);
+        return getSeenSongKeys().includes(key);
+      }
+
+      function createFallbackVinylCoverDataUrl() {
+        const c = document.createElement('canvas');
+        c.width = 400;
+        c.height = 400;
+        const ctx = c.getContext('2d');
+        if (!ctx) return '';
+        const grad = ctx.createLinearGradient(0, 0, 400, 400);
+        grad.addColorStop(0, '#0284c7');
+        grad.addColorStop(0.5, '#1e3a8a');
+        grad.addColorStop(1, '#0f172a');
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, 400, 400);
+
+        ctx.fillStyle = '#090d16';
+        ctx.beginPath();
+        ctx.arc(200, 200, 145, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#38bdf8';
+        ctx.beginPath();
+        ctx.arc(200, 200, 48, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = 'bold 34px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('🎵', 200, 202);
+        return c.toDataURL('image/png');
+      }
+
+      async function fetchDeepIndieCatalogTracks() {
+        const store = WORLD_STOREFRONTS[getSecureRandomInt(WORLD_STOREFRONTS.length)];
+        const keyword = INDIE_DISCOVERY_QUERIES[getSecureRandomInt(INDIE_DISCOVERY_QUERIES.length)];
+        const deepOffset = 35 + getSecureRandomInt(141);
+
+        const url = `https://itunes.apple.com/search?term=${encodeURIComponent(
+          keyword
+        )}&country=${store.code}&media=music&entity=song&limit=50&offset=${deepOffset}`;
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 5000);
+
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timeout);
+          if (!res.ok) return [];
+
+          const data = await res.json();
+          const results = Array.isArray(data?.results) ? data.results : [];
+
+          return results
+            .filter((item) => item.trackName && item.artistName && item.kind === 'song')
+            .map((item) => ({
+              title: item.trackName.trim(),
+              artist: item.artistName.trim(),
+              origin: `${store.label} • ${item.primaryGenreName || 'Indie Discovery'}`,
+              coverUrl: item.artworkUrl100
+                ? item.artworkUrl100.replace('100x100bb.jpg', '600x600bb.jpg')
+                : null,
+              ytId: null,
+            }));
+        } catch (e) {
+          clearTimeout(timeout);
+          return [];
+        }
+      }
+
+      async function fetchUndergroundYouTubeTracks() {
+        const pipedInstances = [
+          'https://pipedapi.kavin.rocks',
+          'https://pipedapi.tokhmi.xyz',
+          'https://pipedapi.moomoo.me',
+        ];
+        const queries = [
+          'indie bedroom pop hidden gem',
+          'underground music video unsigned artist',
+          'japanese city pop vinyl rare',
+          'romanian indie alternative song',
+          'nordic indie folk acoustic session',
+          'latin indie dream pop song',
+          'lo-fi indie track official audio',
+          'afro indie soul session',
+        ];
+
+        const instance = pipedInstances[getSecureRandomInt(pipedInstances.length)];
+        const query = queries[getSecureRandomInt(queries.length)];
+        const url = `${instance}/search?q=${encodeURIComponent(query)}&filter=music_videos`;
+
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 4500);
+
+        try {
+          const res = await fetch(url, { signal: controller.signal });
+          clearTimeout(timeout);
+          if (!res.ok) return [];
+
+          const data = await res.json();
+          const items = Array.isArray(data?.items) ? data.items : [];
+
+          return items
+            .slice(3)
+            .filter((v) => v.url && v.title && v.uploaderName)
+            .map((v) => {
+              const videoId = v.url.split('v=')[1]?.split('&')[0] || null;
+              return {
+                title: v.title.replace(/\s*\(Official.*?\)/i, '').trim(),
+                artist: v.uploaderName.replace(/\s*-\s*Topic$/i, '').trim(),
+                origin: 'YouTube Underground • Worldwide',
+                coverUrl: videoId ? `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg` : v.thumbnail || null,
+                ytId: videoId,
+              };
+            });
+        } catch (e) {
+          clearTimeout(timeout);
+          return [];
+        }
+      }
+
+      async function pickNeverRepeatingWorldSong() {
+        const [catalogTracks, ytTracks] = await Promise.all([
+          fetchDeepIndieCatalogTracks(),
+          fetchUndergroundYouTubeTracks(),
+        ]);
+
+        const combinedPool = [
+          ...catalogTracks,
+          ...ytTracks,
+          ...CURATED_HIDDEN_GEM_SONGS,
+        ];
+
+        const unseenCandidates = combinedPool.filter((song) => !isSongAlreadySeen(song));
+        const poolToChooseFrom = unseenCandidates.length > 0 ? unseenCandidates : CURATED_HIDDEN_GEM_SONGS;
+
+        const chosen = { ...poolToChooseFrom[getSecureRandomInt(poolToChooseFrom.length)] };
+
+        if (!chosen.coverUrl && chosen.ytId && chosen.ytId.length === 11) {
+          chosen.coverUrl = `https://i.ytimg.com/vi/${chosen.ytId}/hqdefault.jpg`;
+        }
+
+        markSongAsSeenForever(chosen);
+        return chosen;
+      }
+
+      function loadSongGiftState() {
+        try {
+          return JSON.parse(localStorage.getItem(SONG_GIFT_STORAGE_KEY) || 'null');
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function saveSongGiftState(state) {
+        try {
+          localStorage.setItem(SONG_GIFT_STORAGE_KEY, JSON.stringify(state));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function applySongToCard(song) {
+        const title = song?.title || 'Surprise Global Track';
+        const artist = song?.artist || 'Worldwide Discovery';
+        const origin = song?.origin || 'Indie & Global';
+        const subtitle = origin ? `${artist} • ${origin}` : artist;
+        const cleanQuery = encodeURIComponent(`${title} ${artist}`);
+
+        if (songTitleDisplay) songTitleDisplay.textContent = title;
+        if (songArtistDisplay) songArtistDisplay.textContent = subtitle;
+
+        if (openYoutubeSongBtn) {
+          openYoutubeSongBtn.href =
+            song?.ytId && song.ytId.length === 11
+              ? `https://www.youtube.com/watch?v=${song.ytId}`
+              : `https://www.youtube.com/results?search_query=${cleanQuery}`;
+        }
+
+        if (openSpotifySongBtn) {
+          openSpotifySongBtn.href = `https://open.spotify.com/search/${cleanQuery}`;
+        }
+
+        if (songCoverImg) {
+          const primaryCover =
+            song?.coverUrl ||
+            (song?.ytId && song.ytId.length === 11
+              ? `https://i.ytimg.com/vi/${song.ytId}/hqdefault.jpg`
+              : createFallbackVinylCoverDataUrl());
+
+          songCoverImg.onerror = () => {
+            songCoverImg.onerror = null;
+            songCoverImg.src = createFallbackVinylCoverDataUrl();
+          };
+          songCoverImg.src = primaryCover;
+        }
+      }
+
+      function completeSongUnwrap() {
+        if (isSongUnwrapped) return;
+        isSongUnwrapped = true;
+        if (songScratchCanvas) {
+          songScratchCanvas.style.opacity = '0';
+          songScratchCanvas.style.pointerEvents = 'none';
+        }
+        if (songScratchProgressBadge) {
+          songScratchProgressBadge.textContent = 'Unwrapped 🎵 World Song';
+        }
+        if (songInstructionText) {
+          songInstructionText.textContent =
+            'Unlocked! Open your random world song on Spotify or YouTube below.';
+        }
+        const state = loadSongGiftState();
+        if (state) {
+          state.unwrapped = true;
+          saveSongGiftState(state);
+        }
+        launchConfetti();
+      }
+
+      window.initSongGiftCard = async function initSongGiftCard(forceReset = false) {
+        const todayKey = getLocalDateKey();
+        let state = loadSongGiftState();
+
+        const needsFresh = forceReset || !state || state.date !== todayKey || !state.title;
+        isSongUnwrapped = !needsFresh && Boolean(state && state.unwrapped);
+
+        if (isSongUnwrapped) {
+          if (songScratchCanvas) {
+            songScratchCanvas.style.opacity = '0';
+            songScratchCanvas.style.pointerEvents = 'none';
+          }
+          if (songScratchProgressBadge) {
+            songScratchProgressBadge.textContent = 'Unwrapped 🎵 World Song';
+          }
+          if (songInstructionText) {
+            songInstructionText.textContent =
+              'Unlocked! Open your random world song on Spotify or YouTube below.';
+          }
+        } else {
+          if (songScratchProgressBadge) {
+            songScratchProgressBadge.textContent = 'Wrapped • 0% scratched';
+          }
+          if (songInstructionText) {
+            songInstructionText.textContent =
+              'Scratch the lucky ticket below to reveal a random song—from global hits to underground hidden gems (never repeats)!';
+          }
+          drawLuckyScratchTicket(songScratchCanvas, ['🎵', '🌍', '🌍', '🎵']);
+        }
+
+        if (needsFresh) {
+          const freshSong = await pickNeverRepeatingWorldSong();
+          state = {
+            date: todayKey,
+            title: freshSong.title,
+            artist: freshSong.artist,
+            origin: freshSong.origin || '',
+            ytId: freshSong.ytId || null,
+            coverUrl: freshSong.coverUrl || '',
+            unwrapped: false,
+          };
+          saveSongGiftState(state);
+        }
+
+        if (state) {
+          applySongToCard(state);
+        }
+      };
+
+      if (typeof ResizeObserver !== 'undefined' && songTicketFrame) {
+        const songObserver = new ResizeObserver(() => {
+          if (!isSongUnwrapped && songScratchCanvas && songScratchCanvas.width < 40) {
+            drawLuckyScratchTicket(songScratchCanvas, ['🎵', '🌍', '🌍', '🎵']);
+          }
+        });
+        songObserver.observe(songTicketFrame);
+      }
+
+      bindScratchCardInteractions(
+        songScratchCanvas,
+        (pct) => {
+          if (!isSongUnwrapped && songScratchProgressBadge) {
+            songScratchProgressBadge.textContent = `Wrapped • ${pct}% scratched`;
+          }
+        },
+        completeSongUnwrap
+      );
+
+      if (newRandomSongBtn) {
+        newRandomSongBtn.addEventListener('click', async () => {
+          newRandomSongBtn.disabled = true;
+          const orig = newRandomSongBtn.textContent;
+          newRandomSongBtn.textContent = '🌍 Digging...';
+          try {
+            const freshSong = await pickNeverRepeatingWorldSong();
+            const nextState = {
+              date: currentGiftDateKey || getLocalDateKey(),
+              title: freshSong.title,
+              artist: freshSong.artist,
+              origin: freshSong.origin || '',
+              ytId: freshSong.ytId || null,
+              coverUrl: freshSong.coverUrl || '',
+              unwrapped: isSongUnwrapped,
+            };
+            saveSongGiftState(nextState);
+            applySongToCard(nextState);
+          } finally {
+            newRandomSongBtn.disabled = false;
+            newRandomSongBtn.textContent = orig;
+          }
+        });
+      }
+
+      if (rewrapSongBtn) {
+        rewrapSongBtn.addEventListener('click', () => {
+          isSongUnwrapped = false;
+          const state = loadSongGiftState();
+          if (state) {
+            state.unwrapped = false;
+            saveSongGiftState(state);
+          }
+          if (songScratchProgressBadge) {
+            songScratchProgressBadge.textContent = 'Wrapped • 0% scratched';
+          }
+          if (songInstructionText) {
+            songInstructionText.textContent =
+              'Scratch the lucky ticket below to reveal a random song—from global hits to underground hidden gems (never repeats)!';
+          }
+          drawLuckyScratchTicket(songScratchCanvas, ['🎵', '🌍', '🌍', '🎵']);
+        });
+      }
+
+      /* -------------------------------------------------------------------
+       * 9. MY WALL (OWNER VIEW + CREATE INVITE LINK + GUEST DRAW/WRITE/BOTH)
+       * ------------------------------------------------------------------- */
+      const WALL_ENTRIES_KEY = 'my_wall_shared_entries_v2';
+
+      const wallToastBanner = document.getElementById('wallToastBanner');
+      const wallOwnerView = document.getElementById('wallOwnerView');
+      const wallGuestView = document.getElementById('wallGuestView');
+      const createInviteLinkBtn = document.getElementById('createInviteLinkBtn');
+      const previewGuestInviteBtn = document.getElementById('previewGuestInviteBtn');
+      const inviteLinkBox = document.getElementById('inviteLinkBox');
+      const inviteLinkInput = document.getElementById('inviteLinkInput');
+      const copyInviteAgainBtn = document.getElementById('copyInviteAgainBtn');
+      const wallCountLabel = document.getElementById('wallCountLabel');
+      const wallEmptyState = document.getElementById('wallEmptyState');
+      const wallEntriesGrid = document.getElementById('wallEntriesGrid');
+
+      const exitGuestPreviewBtn = document.getElementById('exitGuestPreviewBtn');
+      const guestStepName = document.getElementById('guestStepName');
+      const guestNameInput = document.getElementById('guestNameInput');
+      const guestNameError = document.getElementById('guestNameError');
+      const guestContinueBtn = document.getElementById('guestContinueBtn');
+      const guestStepCreate = document.getElementById('guestStepCreate');
+      const guestGreetingName = document.getElementById('guestGreetingName');
+      const guestDrawContainer = document.getElementById('guestDrawContainer');
+      const guestWriteContainer = document.getElementById('guestWriteContainer');
+      const guestDrawCanvas = document.getElementById('guestDrawCanvas');
+      const brushSizeInput = document.getElementById('brushSizeInput');
+      const clearGuestCanvasBtn = document.getElementById('clearGuestCanvasBtn');
+      const guestMessageInput = document.getElementById('guestMessageInput');
+      const guestSubmitError = document.getElementById('guestSubmitError');
+      const saveToWallBtn = document.getElementById('saveToWallBtn');
+      const guestStepDone = document.getElementById('guestStepDone');
+      const guestDoneName = document.getElementById('guestDoneName');
+      const guestAddAnotherBtn = document.getElementById('guestAddAnotherBtn');
+
+      const drawingLightboxModal = document.getElementById('drawingLightboxModal');
+      const lightboxAuthorTitle = document.getElementById('lightboxAuthorTitle');
+      const lightboxDrawingImg = document.getElementById('lightboxDrawingImg');
+      const downloadDrawingLink = document.getElementById('downloadDrawingLink');
+      const closeLightboxBtn = document.getElementById('closeLightboxBtn');
+
+      let currentGuestName = '';
+      let currentGuestMode = 'draw';
+      let brushColor = '#0f172a';
+      let hasDrawnStrokes = false;
+
+      function showWallToast(msg) {
+        if (!wallToastBanner) return;
+        wallToastBanner.textContent = msg;
+        wallToastBanner.classList.remove('hidden');
+        setTimeout(() => {
+          wallToastBanner.classList.add('hidden');
+        }, 3600);
+      }
+
+      function copyTextSafely(text) {
+        const temp = document.createElement('textarea');
+        temp.value = text;
+        temp.style.position = 'fixed';
+        temp.style.opacity = '0';
+        document.body.appendChild(temp);
+        temp.select();
+        try {
+          document.execCommand('copy');
+        } catch (e) {
+          // Ignore
+        }
+        document.body.removeChild(temp);
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+          navigator.clipboard.writeText(text).catch(() => {});
+        }
+      }
+
+      function loadWallEntries() {
+        try {
+          const parsed = JSON.parse(localStorage.getItem(WALL_ENTRIES_KEY) || '[]');
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      }
+
+      function saveWallEntries(entries) {
+        try {
+          localStorage.setItem(WALL_ENTRIES_KEY, JSON.stringify(entries));
+        } catch (e) {
+          // Ignore
+        }
+      }
+
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function renderOwnerWallEntries() {
+        const entries = loadWallEntries();
+        if (wallCountLabel) wallCountLabel.textContent = String(entries.length);
+
+        if (!wallEntriesGrid || !wallEmptyState) return;
+        if (entries.length === 0) {
+          wallEmptyState.classList.remove('hidden');
+          wallEntriesGrid.innerHTML = '';
+          return;
+        }
+
+        wallEmptyState.classList.add('hidden');
+        wallEntriesGrid.innerHTML = entries
+          .map((item) => {
+            const badgeText =
+              item.mode === 'both'
+                ? 'Drew & Wrote'
+                : item.mode === 'write'
+                ? 'Wrote'
+                : 'Drew';
+            const dateStr = new Date(item.createdAt).toLocaleDateString([], {
+              month: 'short',
+              day: 'numeric',
+              hour: '2-digit',
+              minute: '2-digit',
+            });
+
+            return `
+              <article class="liquid-glass rounded-[1.75rem] p-5 sm:p-6 flex flex-col justify-between gap-4 hover:-translate-y-1">
+                <div class="relative z-10">
+                  <div class="flex items-center justify-between gap-2 mb-3">
+                    <div>
+                      <h4 class="font-semibold text-slate-900 text-base">${escapeHtml(item.name)}</h4>
+                      <span class="text-xs text-slate-500">${escapeHtml(dateStr)}</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-sky-50/85 border border-white text-xs font-semibold text-sky-950">
+                      ${badgeText}
+                    </span>
+                  </div>
+
+                  ${
+                    item.drawingDataUrl
+                      ? `<div class="rounded-2xl overflow-hidden bg-white border border-white shadow-sm mb-3 cursor-pointer" data-lightbox-id="${escapeHtml(item.id)}">
+                          <img src="${item.drawingDataUrl}" alt="Drawing by ${escapeHtml(item.name)}" class="w-full h-52 object-contain block" />
+                        </div>`
+                      : ''
+                  }
+
+                  ${
+                    item.message
+                      ? `<p class="text-sm sm:text-base text-slate-800 bg-white/75 rounded-2xl p-4 border border-white leading-relaxed whitespace-pre-wrap">${escapeHtml(item.message)}</p>`
+                      : ''
+                  }
+                </div>
+
+                <div class="relative z-10 flex items-center justify-end gap-2 pt-1">
+                  ${
+                    item.drawingDataUrl
+                      ? `<button type="button" data-lightbox-id="${escapeHtml(item.id)}" class="text-xs font-semibold text-sky-800 hover:underline bg-transparent border-0 cursor-pointer">View Full Size</button>`
+                      : ''
+                  }
+                  <button type="button" data-delete-id="${escapeHtml(item.id)}" class="text-xs font-semibold text-rose-600 hover:underline bg-transparent border-0 cursor-pointer">Remove</button>
+                </div>
+              </article>
+            `;
+          })
+          .join('');
+
+        wallEntriesGrid.querySelectorAll('[data-lightbox-id]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const id = el.getAttribute('data-lightbox-id');
+            const found = loadWallEntries().find((x) => x.id === id);
+            if (found && found.drawingDataUrl && drawingLightboxModal) {
+              if (lightboxAuthorTitle) lightboxAuthorTitle.textContent = `Drawing by ${found.name}`;
+              if (lightboxDrawingImg) lightboxDrawingImg.src = found.drawingDataUrl;
+              if (downloadDrawingLink) {
+                downloadDrawingLink.href = found.drawingDataUrl;
+                downloadDrawingLink.download = `wall-${found.name.toLowerCase().replace(/\s+/g, '-')}.png`;
+              }
+              drawingLightboxModal.classList.remove('hidden');
+              drawingLightboxModal.classList.add('flex');
+            }
+          });
+        });
+
+        wallEntriesGrid.querySelectorAll('[data-delete-id]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const id = btn.getAttribute('data-delete-id');
+            const updated = loadWallEntries().filter((x) => x.id !== id);
+            saveWallEntries(updated);
+            renderOwnerWallEntries();
+            showWallToast('Removed from your wall.');
+          });
+        });
+      }
+
+      if (closeLightboxBtn && drawingLightboxModal) {
+        closeLightboxBtn.addEventListener('click', () => {
+          drawingLightboxModal.classList.add('hidden');
+          drawingLightboxModal.classList.remove('flex');
+        });
+      }
+
+      function setupGuestDrawingCanvas() {
+        if (!guestDrawCanvas) return;
+        const parent = guestDrawCanvas.parentElement || guestDrawCanvas;
+        const rect = parent.getBoundingClientRect();
+        const w = Math.max(300, Math.round(rect.width || 560));
+        const h = Math.max(225, Math.round(rect.height || 420));
+
+        guestDrawCanvas.width = w;
+        guestDrawCanvas.height = h;
+        const ctx = guestDrawCanvas.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, w, h);
+        hasDrawnStrokes = false;
+      }
+
+      if (guestDrawCanvas) {
+        let isDrawing = false;
+        let lastPt = null;
+
+        function getCanvasPoint(clientX, clientY) {
+          const rect = guestDrawCanvas.getBoundingClientRect();
+          const scaleX = guestDrawCanvas.width / (rect.width || 1);
+          const scaleY = guestDrawCanvas.height / (rect.height || 1);
+          return {
+            x: (clientX - rect.left) * scaleX,
+            y: (clientY - rect.top) * scaleY,
+          };
+        }
+
+        guestDrawCanvas.addEventListener('pointerdown', (e) => {
+          e.preventDefault();
+          isDrawing = true;
+          hasDrawnStrokes = true;
+          lastPt = getCanvasPoint(e.clientX, e.clientY);
+          const ctx = guestDrawCanvas.getContext('2d');
+          if (ctx) {
+            const size = Number(brushSizeInput ? brushSizeInput.value : 5);
+            ctx.fillStyle = brushColor;
+            ctx.beginPath();
+            ctx.arc(lastPt.x, lastPt.y, size / 2, 0, Math.PI * 2);
+            ctx.fill();
+          }
+        });
+
+        guestDrawCanvas.addEventListener('pointermove', (e) => {
+          if (!isDrawing) return;
+          e.preventDefault();
+          const pt = getCanvasPoint(e.clientX, e.clientY);
+          const ctx = guestDrawCanvas.getContext('2d');
+          if (ctx && lastPt) {
+            const size = Number(brushSizeInput ? brushSizeInput.value : 5);
+            ctx.strokeStyle = brushColor;
+            ctx.lineWidth = size;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            ctx.beginPath();
+            ctx.moveTo(lastPt.x, lastPt.y);
+            ctx.lineTo(pt.x, pt.y);
+            ctx.stroke();
+          }
+          lastPt = pt;
+        });
+
+        function stopDrawing() {
+          isDrawing = false;
+          lastPt = null;
+        }
+
+        guestDrawCanvas.addEventListener('pointerup', stopDrawing);
+        guestDrawCanvas.addEventListener('pointercancel', stopDrawing);
+      }
+
+      document.querySelectorAll('#brushColorPalette [data-color]').forEach((swatch) => {
+        swatch.addEventListener('click', () => {
+          brushColor = swatch.getAttribute('data-color') || '#0f172a';
+          document.querySelectorAll('#brushColorPalette [data-color]').forEach((s) => {
+            s.classList.remove('ring-2', 'ring-sky-500');
+          });
+          swatch.classList.add('ring-2', 'ring-sky-500');
+        });
+      });
+
+      if (clearGuestCanvasBtn) {
+        clearGuestCanvasBtn.addEventListener('click', setupGuestDrawingCanvas);
+      }
+
+      function setGuestMode(mode) {
+        currentGuestMode = mode;
+        document.querySelectorAll('.guest-mode-btn').forEach((btn) => {
+          if (btn.getAttribute('data-guest-mode') === mode) {
+            btn.className = 'guest-mode-btn py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sky-600 text-white shadow';
+          } else {
+            btn.className = 'guest-mode-btn py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-slate-700 hover:bg-white/70';
+          }
+        });
+
+        if (guestDrawContainer) {
+          if (mode === 'draw' || mode === 'both') {
+            guestDrawContainer.classList.remove('hidden');
+            if (!hasDrawnStrokes) requestAnimationFrame(setupGuestDrawingCanvas);
+          } else {
+            guestDrawContainer.classList.add('hidden');
+          }
+        }
+
+        if (guestWriteContainer) {
+          if (mode === 'write' || mode === 'both') {
+            guestWriteContainer.classList.remove('hidden');
+          } else {
+            guestWriteContainer.classList.add('hidden');
+          }
+        }
+      }
+
+      document.querySelectorAll('.guest-mode-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          setGuestMode(btn.getAttribute('data-guest-mode') || 'draw');
+        });
+      });
+
+      function openGuestWallFlow() {
+        const isInvited = typeof window.isInviteGuestLink === 'function' && window.isInviteGuestLink();
+        if (wallOwnerView) wallOwnerView.classList.add('hidden');
+        if (wallGuestView) wallGuestView.classList.remove('hidden');
+        if (exitGuestPreviewBtn) {
+          if (isInvited) {
+            exitGuestPreviewBtn.classList.add('hidden');
+          } else {
+            exitGuestPreviewBtn.classList.remove('hidden');
+          }
+        }
+        if (guestStepName) guestStepName.classList.remove('hidden');
+        if (guestStepCreate) guestStepCreate.classList.add('hidden');
+        if (guestStepDone) guestStepDone.classList.add('hidden');
+        if (guestNameError) guestNameError.classList.add('hidden');
+        if (guestSubmitError) guestSubmitError.classList.add('hidden');
+        if (guestNameInput) guestNameInput.value = '';
+        if (guestMessageInput) guestMessageInput.value = '';
+        hasDrawnStrokes = false;
+      }
+
+      function openOwnerWallFlow() {
+        if (typeof window.isInviteGuestLink === 'function' && window.isInviteGuestLink()) {
+          openGuestWallFlow();
+          return;
+        }
+        if (wallGuestView) wallGuestView.classList.add('hidden');
+        if (wallOwnerView) wallOwnerView.classList.remove('hidden');
+        renderOwnerWallEntries();
+      }
+
+      if (guestNameInput && guestContinueBtn) {
+        guestNameInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            guestContinueBtn.click();
+          }
+        });
+      }
+
+      if (guestContinueBtn) {
+        guestContinueBtn.addEventListener('click', () => {
+          const val = (guestNameInput ? guestNameInput.value : '').trim();
+          if (!val) {
+            if (guestNameError) guestNameError.classList.remove('hidden');
+            return;
+          }
+          if (guestNameError) guestNameError.classList.add('hidden');
+          currentGuestName = val;
+          if (guestGreetingName) guestGreetingName.textContent = currentGuestName;
+          if (guestStepName) guestStepName.classList.add('hidden');
+          if (guestStepCreate) guestStepCreate.classList.remove('hidden');
+          setGuestMode('draw');
+          requestAnimationFrame(setupGuestDrawingCanvas);
+        });
+      }
+
+      if (saveToWallBtn) {
+        saveToWallBtn.addEventListener('click', () => {
+          const msgText = (guestMessageInput ? guestMessageInput.value : '').trim();
+          const wantsDraw = currentGuestMode === 'draw' || currentGuestMode === 'both';
+          const wantsWrite = currentGuestMode === 'write' || currentGuestMode === 'both';
+
+          if (wantsDraw && !hasDrawnStrokes && !wantsWrite) {
+            if (guestSubmitError) {
+              guestSubmitError.textContent = 'Please draw something on the canvas before saving!';
+              guestSubmitError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (wantsWrite && !msgText && !wantsDraw) {
+            if (guestSubmitError) {
+              guestSubmitError.textContent = 'Please write a message before saving!';
+              guestSubmitError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (currentGuestMode === 'both' && !hasDrawnStrokes && !msgText) {
+            if (guestSubmitError) {
+              guestSubmitError.textContent = 'Please draw or write something before saving!';
+              guestSubmitError.classList.remove('hidden');
+            }
+            return;
+          }
+
+          if (guestSubmitError) guestSubmitError.classList.add('hidden');
+
+          const newEntry = {
+            id: `wall_${Date.now()}_${getSecureRandomInt(9999)}`,
+            name: currentGuestName || 'Friend',
+            mode: currentGuestMode,
+            drawingDataUrl:
+              wantsDraw && hasDrawnStrokes && guestDrawCanvas
+                ? guestDrawCanvas.toDataURL('image/png')
+                : '',
+            message: wantsWrite ? msgText : '',
+            createdAt: Date.now(),
+          };
+
+          const entries = loadWallEntries();
+          entries.unshift(newEntry);
+          saveWallEntries(entries);
+
+          const isInvitedVisitor = typeof window.isInviteGuestLink === 'function' && window.isInviteGuestLink();
+          if (isInvitedVisitor) {
+            if (guestDoneName) guestDoneName.textContent = newEntry.name;
+            if (guestStepCreate) guestStepCreate.classList.add('hidden');
+            if (guestStepDone) guestStepDone.classList.remove('hidden');
+            launchConfetti();
+            return;
+          }
+
+          openOwnerWallFlow();
+          showWallToast(`Saved ${newEntry.name}’s creation to My Wall! ✨`);
+        });
+      }
+
+      if (guestAddAnotherBtn) {
+        guestAddAnotherBtn.addEventListener('click', () => {
+          if (guestStepDone) guestStepDone.classList.add('hidden');
+          if (guestStepCreate) guestStepCreate.classList.remove('hidden');
+          if (guestMessageInput) guestMessageInput.value = '';
+          if (guestSubmitError) guestSubmitError.classList.add('hidden');
+          setGuestMode('draw');
+          requestAnimationFrame(setupGuestDrawingCanvas);
+        });
+      }
+
+      if (createInviteLinkBtn) {
+        createInviteLinkBtn.addEventListener('click', () => {
+          const baseUrl = `${window.location.origin}${window.location.pathname}`;
+          const inviteUrl = `${baseUrl}?invite=1`;
+          if (inviteLinkInput) inviteLinkInput.value = inviteUrl;
+          if (inviteLinkBox) inviteLinkBox.classList.remove('hidden');
+          copyTextSafely(inviteUrl);
+          showWallToast('Invite link created and copied to clipboard!');
+        });
+      }
+
+      if (copyInviteAgainBtn && inviteLinkInput) {
+        copyInviteAgainBtn.addEventListener('click', () => {
+          copyTextSafely(inviteLinkInput.value);
+          showWallToast('Invite link copied!');
+        });
+      }
+
+      if (previewGuestInviteBtn) {
+        previewGuestInviteBtn.addEventListener('click', openGuestWallFlow);
+      }
+
+      if (exitGuestPreviewBtn) {
+        exitGuestPreviewBtn.addEventListener('click', openOwnerWallFlow);
+      }
+
+      window.initMyWallPage = function initMyWallPage() {
+        if (typeof window.isInviteGuestLink === 'function' && window.isInviteGuestLink()) {
+          openGuestWallFlow();
+        } else {
+          openOwnerWallFlow();
+        }
+      };
+
+      window.addEventListener('DOMContentLoaded', () => {
+        if (typeof window.isInviteGuestLink === 'function' && window.isInviteGuestLink()) {
+          window.switchPage('wall');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
